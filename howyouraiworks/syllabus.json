@@ -1,0 +1,676 @@
+{
+ "parts": [
+  {
+   "n": 0,
+   "roman": "0",
+   "title": "The Cave",
+   "chapters": [
+    {
+     "n": 0,
+     "title": "The Cave",
+     "lede": "Why we're in a cave, who's teaching, and how to read a book you can play with.",
+     "pages": 5,
+     "minutes": 10,
+     "free": true,
+     "ad": false,
+     "learn": [
+      "Walk the timeline from the first artificial neuron to the cave.",
+      "Meet the class you'll be learning with.",
+      "Learn how the pages of this book work, and light your first fire."
+     ]
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "roman": "I",
+   "title": "Foundations",
+   "chapters": [
+    {
+     "n": 1,
+     "title": "What Learning Means",
+     "lede": "Writing rules by hand versus letting examples write the rules for you.",
+     "pages": 6,
+     "minutes": 18,
+     "free": true,
+     "ad": false,
+     "learn": [
+      "Write a sorting rule by hand and count its mistakes.",
+      "Let the machine search for the rule from examples.",
+      "Meet the three ways machines learn.",
+      "See a model as a box of knobs, and turn them toward a target."
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Everything Is Numbers",
+     "lede": "Machines only understand lists of numbers. So we turn animals, pictures and words into lists.",
+     "pages": 7,
+     "minutes": 20,
+     "free": false,
+     "ad": true,
+     "learn": [
+      "Describe animals as lists of numbers and find the closest match.",
+      "See a list of numbers as an arrow, and add arrows.",
+      "Measure how alike two lists are, two different ways.",
+      "Paint a picture and watch it become numbers.",
+      "Turn letters into numbers."
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Matrices: The Tribe's Ledger",
+     "lede": "A grid of numbers that keeps accounts, combines prices, and bends space.",
+     "pages": 6,
+     "minutes": 22,
+     "free": false,
+     "ad": true,
+     "learn": [
+      "Read a matrix as a ledger and total its rows and columns.",
+      "Multiply a matrix by a vector to get every tribe's bill at once.",
+      "Use a 2×2 matrix to stretch, spin, shear and squash a cave painting.",
+      "See why the order of two transforms matters."
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Lines That Predict",
+     "lede": "Draw one straight line through messy points, and it starts telling you the future.",
+     "pages": 6,
+     "minutes": 20,
+     "free": false,
+     "ad": true,
+     "learn": [
+      "Fit a line through real-looking data by hand.",
+      "See each mistake as a gap, and squared mistakes as little squares.",
+      "Let the machine find the best line, and drag points to bully it.",
+      "Predict tomorrow, and discover where predictions stop being trustworthy."
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Loss: How Far the Spear Landed",
+     "lede": "To improve, a machine needs one number that says how wrong it is.",
+     "pages": 6,
+     "minutes": 20,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Throw spears and measure every miss.",
+      "Compare two ways of scoring mistakes, and what each does to outliers.",
+      "See the loss as a landscape over a knob.",
+      "Learn why being confident and wrong costs the most."
+     ]
+    },
+    {
+     "n": 6,
+     "title": "Gradient Descent: The Foggy Mountain",
+     "lede": "You can't see the valley floor. You can only feel the slope under your feet.",
+     "pages": 6,
+     "minutes": 22,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Take downhill steps on a loss curve, feeling only the local slope.",
+      "Find out what happens when your steps are too small or too big.",
+      "Get stuck in a dip, and use momentum to roll out.",
+      "Walk down a two-knob valley."
+     ]
+    },
+    {
+     "n": 7,
+     "title": "Probability: The Language of Chance",
+     "lede": "Machines rarely know. They estimate. Here is how to talk precisely about not being sure.",
+     "pages": 7,
+     "minutes": 24,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Turn counts into chances that add up to 100%.",
+      "Watch random results settle down as you roll more.",
+      "Ask \"how likely, given what I already know?\"",
+      "Find out why a good wolf alarm can still be mostly false alarms.",
+      "Watch the bell curve appear out of nothing but dice."
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "roman": "II",
+   "title": "Classic Machine Learning",
+   "chapters": [
+    {
+     "n": 8,
+     "title": "Friend or Bear?",
+     "lede": "Drawing the line between two kinds of things, and counting every way you can get it wrong.",
+     "pages": 6,
+     "minutes": 22,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Draw a boundary between friends and bears by hand.",
+      "Turn the hard line into a soft slope of chances.",
+      "Move the alarm threshold and count four kinds of outcomes.",
+      "Watch the machine learn the boundary by walking downhill."
+     ]
+    },
+    {
+     "n": 9,
+     "title": "The Elder's Questions",
+     "lede": "A tree of yes-or-no questions, chosen to untangle the world as fast as possible.",
+     "pages": 6,
+     "minutes": 22,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Play twenty questions against a tree.",
+      "Choose a split by hand and measure how pure each side is.",
+      "Grow a tree deeper and watch it start memorising noise.",
+      "Gather a forest of elders and let them vote."
+     ]
+    },
+    {
+     "n": 10,
+     "title": "You Are Who You Sit With",
+     "lede": "No rules, no training: just find the nearest examples and ask them.",
+     "pages": 6,
+     "minutes": 20,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Drop a newcomer and watch its nearest neighbours vote.",
+      "Change how many neighbours get a vote.",
+      "See how one badly measured feature drowns out the others.",
+      "Discover why \"near\" stops meaning anything in very many dimensions."
+     ]
+    },
+    {
+     "n": 11,
+     "title": "Tribes Without Names",
+     "lede": "Finding groups in data when nobody has told you what the groups are.",
+     "pages": 6,
+     "minutes": 20,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Drag marker stones and watch every fire choose the nearest.",
+      "Run the two-step loop that finds the groups by itself.",
+      "Decide how many groups there really are.",
+      "See a shape that this method simply can't understand."
+     ]
+    },
+    {
+     "n": 12,
+     "title": "Grok Dies in a New Forest",
+     "lede": "Memorising is not learning. How to tell the difference, and how to stop a model from cheating.",
+     "pages": 7,
+     "minutes": 26,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Fit curves of increasing wiggliness and watch training and test error part ways.",
+      "Split data into training, validation and test.",
+      "Train for too long, see the turning point, and stop early.",
+      "Tame a wiggly model with a penalty.",
+      "See more data cure overfitting."
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "roman": "III",
+   "title": "Neural Networks",
+   "chapters": [
+    {
+     "n": 13,
+     "title": "The Neuron: A Tiny Voter",
+     "lede": "Add up the evidence, weigh each piece, and decide. The smallest part of every neural network.",
+     "pages": 6,
+     "minutes": 20,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Weigh three signals and decide whether to raise the alarm.",
+      "Meet the curves that turn a total into a decision.",
+      "See that one neuron can only draw a straight line, and meet the problem it can't solve.",
+      "Use the bias to set how eager the neuron is."
+     ]
+    },
+    {
+     "n": 14,
+     "title": "Layers: The Tribal Council",
+     "lede": "Voters listening to voters. Stack neurons in layers and they can draw any shape.",
+     "pages": 6,
+     "minutes": 24,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Watch numbers flow through a small network.",
+      "Solve XOR with a council of three.",
+      "Train networks of different shapes on different patterns.",
+      "Build a curve out of little bumps."
+     ]
+    },
+    {
+     "n": 15,
+     "title": "Backpropagation: Blame Flows Backward",
+     "lede": "When the council gets it wrong, every voter gets exactly their share of the blame, in one sweep backward.",
+     "pages": 6,
+     "minutes": 26,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Turn chained gears to feel the chain rule.",
+      "Pass blame backward through a small calculation.",
+      "Watch one neuron learn, number by number.",
+      "See blame fade to nothing in deep chains, and what fixed it."
+     ]
+    },
+    {
+     "n": 16,
+     "title": "The Training Loop",
+     "lede": "Forward, loss, backward, update. Then again. The heartbeat of every model ever trained.",
+     "pages": 6,
+     "minutes": 22,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Step around the four-part training loop.",
+      "See how the number of examples per step changes the path.",
+      "Run a complete training session and watch it learn.",
+      "Shape the learning rate over the course of training."
+     ]
+    },
+    {
+     "n": 17,
+     "title": "Seeing: Convolutions",
+     "lede": "Slide a small window of weights across a picture, and edges, corners and shapes appear.",
+     "pages": 6,
+     "minutes": 22,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Slide a 3×3 window of weights across a picture.",
+      "Run several detectors and get several maps.",
+      "Shrink the maps and keep the strongest signals.",
+      "See how layers of detectors build up from edges to objects."
+     ]
+    },
+    {
+     "n": 18,
+     "title": "Remembering in Order",
+     "lede": "Words arrive one after another. The meaning lives in the order, so the machine needs a memory.",
+     "pages": 6,
+     "minutes": 20,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "See why counting words loses the story.",
+      "Pass a message stone down a line, updating it at each word.",
+      "Watch early memories fade over long stories.",
+      "Find the bottleneck that led to attention."
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "roman": "IV",
+   "title": "The Language Machines",
+   "chapters": [
+    {
+     "n": 19,
+     "title": "Chopping the Mammoth: Tokens",
+     "lede": "Before a storyteller reads a single word, the text is chopped into pieces. How you chop changes everything.",
+     "pages": 6,
+     "minutes": 20,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Chop the same text into letters, words and word-pieces.",
+      "Watch the most common pairs of pieces fuse together, one merge at a time.",
+      "Turn tokens into the numbers a model actually receives.",
+      "Discover the odd side effects of chopping."
+     ]
+    },
+    {
+     "n": 20,
+     "title": "The Cave-Wall Map: Embeddings",
+     "lede": "Give every token a place on a map, so that nearness means similarity and directions mean something.",
+     "pages": 6,
+     "minutes": 22,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Click words on a meaning map and find their neighbours.",
+      "Do arithmetic with meanings: hunter − forest + river.",
+      "Compare words by the angle between their arrows.",
+      "Watch a map organise itself from nothing but which words appear together."
+     ]
+    },
+    {
+     "n": 21,
+     "title": "Who Is \"It\"? Attention",
+     "lede": "Every word gets to look back at every other word, and decide which ones matter for understanding it.",
+     "pages": 6,
+     "minutes": 24,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Click a word and see where it looks.",
+      "Run the market of queries, keys and values by hand.",
+      "Meet several attention heads, each looking for something different.",
+      "Blindfold the storyteller so it can't peek at the future."
+     ]
+    },
+    {
+     "n": 22,
+     "title": "Stacking It All: The Transformer",
+     "lede": "Attention, a thinking layer, a sense of order and a highway for signals, stacked dozens of times.",
+     "pages": 6,
+     "minutes": 22,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Walk through the blueprint, block by block.",
+      "See how a storyteller knows where each word is.",
+      "Find out why the highway around each layer matters.",
+      "Watch a word's meaning sharpen as it climbs the stack."
+     ]
+    },
+    {
+     "n": 23,
+     "title": "The Storyteller: Next-Token Prediction",
+     "lede": "Under all the machinery, one game: given the text so far, guess the next token. Then do it again.",
+     "pages": 6,
+     "minutes": 20,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Play the next-word game against a counting storyteller.",
+      "Build a storyteller out of nothing but counts.",
+      "Generate a story, one guess at a time.",
+      "Find out why longer memory needs a smarter machine than counting."
+     ]
+    },
+    {
+     "n": 24,
+     "title": "The Fire Dial",
+     "lede": "Why the same question can get a different answer, and who is turning the dial.",
+     "pages": 8,
+     "minutes": 20,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "See the chances hiding behind a single word.",
+      "Turn the fire and watch those chances reshape.",
+      "Roll the bones yourself. This is called sampling.",
+      "Let the storyteller run cold, normal and wild.",
+      "Fence the fire with top-k and top-p.",
+      "Read the real formula. It fits on one line."
+     ]
+    },
+    {
+     "n": 25,
+     "title": "Raising a Tiny Storyteller",
+     "lede": "Train a real, pocket-sized storyteller right here, and watch its babble turn into sentences.",
+     "pages": 6,
+     "minutes": 24,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Choose what the storyteller reads.",
+      "Train it live and watch babble become words.",
+      "Catch it memorising, and measure how much it copies.",
+      "Compare its size with the storytellers of the old world."
+     ]
+    },
+    {
+     "n": 26,
+     "title": "The Storyteller's Memory",
+     "lede": "A storyteller can only hold so much text in mind at once. What falls outside the firelight is simply gone.",
+     "pages": 6,
+     "minutes": 18,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Shrink the firelight and watch an early fact disappear.",
+      "See why longer memories cost so much more.",
+      "Compare tricks for living with a limited window.",
+      "Learn why the middle of a long text can get lost."
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "roman": "V",
+   "title": "Making It Useful",
+   "chapters": [
+    {
+     "n": 27,
+     "title": "Sending the Hunter to the Fishing Tribe",
+     "lede": "Fine-tuning: take a storyteller that knows a bit of everything, and teach it a speciality with a handful of examples.",
+     "pages": 6,
+     "minutes": 22,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "See the difference between a storyteller that continues text and one tuned to help.",
+      "Fine-tune a little storyteller with your own examples.",
+      "Watch it forget the old ways as you push too hard.",
+      "Meet the trick of tuning only a few extra knobs."
+     ]
+    },
+    {
+     "n": 28,
+     "title": "The Elders' Approval",
+     "lede": "Nobody can write down what a good answer is. But people can say which of two answers they prefer.",
+     "pages": 6,
+     "minutes": 22,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Be the elder: pick the better answer and train a judge.",
+      "Let your judge score answers it's never seen.",
+      "Push the storyteller toward the judge until things go wrong.",
+      "Replace some of the elders with written principles."
+     ]
+    },
+    {
+     "n": 29,
+     "title": "How to Ask",
+     "lede": "A storyteller only sees what you write. Ask clearly, give it what it needs, and show it what you want.",
+     "pages": 6,
+     "minutes": 18,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Build a request block by block and watch the answer improve.",
+      "Show examples instead of explaining.",
+      "Give the storyteller room to work things out.",
+      "See that your words, its instructions and any document are all just text in one window."
+     ]
+    },
+    {
+     "n": 30,
+     "title": "The Library Cave",
+     "lede": "Your tribe's secrets aren't in the storyteller. So before it answers, let it search your library and read the right scrolls.",
+     "pages": 6,
+     "minutes": 20,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Ask about the tribe with and without the library.",
+      "Search scrolls by meaning, not exact words.",
+      "Choose how finely to cut the scrolls.",
+      "See how answers with sources beat confident guesses."
+     ]
+    },
+    {
+     "n": 31,
+     "title": "A Storyteller with Hands",
+     "lede": "Give a storyteller tools it can use and a loop to keep going, and it stops just talking and starts doing.",
+     "pages": 6,
+     "minutes": 22,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Follow a storyteller's thinking as it decides to use a tool.",
+      "Watch an agent explore a cave to find water, one step at a time.",
+      "Decide which actions need your permission.",
+      "See how agents get stuck, and how a step limit saves them."
+     ]
+    },
+    {
+     "n": 32,
+     "title": "Eyes and Ears",
+     "lede": "Pictures and sounds can be chopped into tokens too. Then one storyteller can read, look and listen.",
+     "pages": 6,
+     "minutes": 20,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Cut a picture into patch tokens.",
+      "See pictures and words share one meaning map.",
+      "Turn sound into a picture of its pitches.",
+      "Draw something and let a tiny matcher caption it."
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "roman": "VI",
+   "title": "Advanced and the Wider World",
+   "chapters": [
+    {
+     "n": 33,
+     "title": "Why Bigger Got Smarter",
+     "lede": "Make the storyteller bigger, feed it more text, and its loss falls along a strikingly smooth curve. Until something runs out.",
+     "pages": 6,
+     "minutes": 22,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "See loss fall smoothly as models and data grow.",
+      "Split a fixed budget between a bigger model and more reading.",
+      "Find out why some abilities seem to appear suddenly.",
+      "Look at what runs out: text, money and power."
+     ]
+    },
+    {
+     "n": 34,
+     "title": "Confident Lies",
+     "lede": "Storytellers produce what sounds likely, not what's true. Usually those match. When they don't, it doesn't sound any different.",
+     "pages": 6,
+     "minutes": 20,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Ask about someone who doesn't exist, several times.",
+      "Check whether confidence matches being right.",
+      "Let the storyteller say \"I don't know\" and see what that costs.",
+      "Practise spotting answers that need checking."
+     ]
+    },
+    {
+     "n": 35,
+     "title": "How Do We Know It's Good?",
+     "lede": "Testing a storyteller sounds easy: ask questions, count right answers. Almost every part of that can fool you.",
+     "pages": 6,
+     "minutes": 20,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Watch a leaked test inflate a score.",
+      "See why 99% accuracy can be worthless.",
+      "Rank storytellers by head-to-head comparisons.",
+      "Find out what happens when everyone trains for the test."
+     ]
+    },
+    {
+     "n": 36,
+     "title": "Shrinking the Giant",
+     "lede": "Round the knobs, teach a small storyteller to copy a big one, and cut away what isn't needed.",
+     "pages": 6,
+     "minutes": 22,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Round every knob to fewer levels and measure the damage.",
+      "Work out how much memory a storyteller needs.",
+      "Let a small student learn from a big teacher's hesitations.",
+      "Prune away weights and watch when it breaks."
+     ]
+    },
+    {
+     "n": 37,
+     "title": "Sculpting from Fog",
+     "lede": "To make a picture from nothing, learn to remove a little fog, then start from pure fog and remove it step by step.",
+     "pages": 6,
+     "minutes": 20,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Bury a picture in fog, a little at a time.",
+      "Sculpt a picture out of pure fog, step by step.",
+      "Steer the sculpting with a description, and turn up the steering.",
+      "Trade the number of steps against quality."
+     ]
+    },
+    {
+     "n": 38,
+     "title": "Learning by Trying",
+     "lede": "No examples, no answers. Just actions, rewards, and the slow discovery of what works.",
+     "pages": 6,
+     "minutes": 22,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "Train an explorer to find the fire, and watch good paths spread backward.",
+      "Balance trying new things with using what works.",
+      "See how much the future is worth.",
+      "Watch a badly chosen reward produce a very silly winner."
+     ]
+    },
+    {
+     "n": 39,
+     "title": "Bias, Safety and Alignment",
+     "lede": "Machines learn what they're shown and do what they're rewarded for. Making sure that's what we actually want is the hardest problem in this book.",
+     "pages": 6,
+     "minutes": 26,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "See a model work worse for a tribe it rarely saw.",
+      "Try to be fair with thresholds, and find that fairness has several meanings.",
+      "Watch a cleaning machine satisfy the letter of its goal and miss the point.",
+      "Stack layers of defence, and see why no single layer is enough."
+     ]
+    },
+    {
+     "n": 40,
+     "title": "The Fire You Carry",
+     "lede": "Everything in this book, on one wall. And what comes next.",
+     "pages": 5,
+     "minutes": 12,
+     "free": false,
+     "ad": false,
+     "learn": [
+      "See the whole book as one map of ideas.",
+      "Put the making of a storyteller in the right order.",
+      "Light the last fire with everything you've learned."
+     ]
+    }
+   ]
+  }
+ ],
+ "totals": {
+  "chapters": 41,
+  "pages": 249,
+  "walls": 167
+ }
+}

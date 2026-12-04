@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Your AI Works · A Playable Book</title>
+<meta name="description" content="A playable book app for iPhone and Android that teaches how AI works, from zero to advanced. 41 chapters, 167 interactive walls. Start free.">
+<meta property="og:title" content="How Your AI Works · A Playable Book">
+<meta property="og:description" content="Forty chapters. Every idea is something you can touch: sliders, simulations and tiny machines that learn while you watch.">
+<meta property="og:image" content="https://lilzeestudios.com/howyouraiworks/assets/page-fire.jpg">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script src="config.js"></script>
+<script src="analytics.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">How Your AI Works</a>
+    <nav>
+      <a href="play/" class="hide-sm">Play a chapter</a>
+      <a href="#syllabus" class="hide-sm">Syllabus</a>
+      <a href="#app" class="hide-sm">The app</a>
+      <a href="#buy" class="hide-sm">Price</a>
+      <a href="#faq" class="hide-sm">FAQ</a>
+      <a class="btn small" href="#get">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="offer" id="offer-pill" hidden></div>
+        <p class="kicker">A playable book · zero to advanced</p>
+        <h1>How Your AI Works</h1>
+        <p class="lede" style="margin-top:18px">Year 2100. The talking machines are gone, and almost nobody remembers how they worked. In a cave above the old coastline, an engineer teaches three students, from nothing, with fire, stones and a cave wall you can play with.</p>
+        <div class="storerow">
+          <a class="store" data-store="ios" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+          <a class="store" data-store="android" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
+        </div>
+        <p class="subcta">Free to start · the whole book <b id="p-hero">$9.99</b> once · or <a href="play/" data-track="play-sample">play a chapter in your browser</a></p>
+        <p class="lede hide-sm-p">Every idea is something you can touch: drag a slider and watch chances reshape, train a tiny storyteller and watch its babble turn into sentences, sculpt a picture out of fog.</p>
+
+        <div class="meta"><span id="m-ch">41 chapters</span><span id="m-walls">167 playable walls</span><span>iPhone &amp; Android</span><span>Works offline</span><span>Start free</span></div>
+      </div>
+      <div class="stage">
+        <button class="tome" id="tome" aria-label="Open the book">
+          <div class="pages"></div>
+          <div class="inside">
+            <div class="k">Chapter 24 · The Fire Dial</div>
+            <h4>It only knows chances</h4>
+            <p><i>The Engineer takes a burnt stick and scratches a sentence on the wall. He leaves the end blank.</i></p>
+            <p><span class="who">Engineer</span><br>“Ask the storyteller to finish this. It doesn't answer with one word. It answers with every word it knows, each with a share of its belief.”</p>
+            <p><span class="who">Thorn</span><br>“Then it just picks <i>forest</i>. Biggest number.”</p>
+            <p><span class="who">Engineer</span><br>“It could. Always taking the biggest has a name: greedy…”</p>
+            <span class="go">Play this chapter →</span>
+          </div>
+          <div class="cover">
+            <span class="t1">A Playable Book</span>
+            <canvas id="cover-fire" width="480" height="300" aria-hidden="true"></canvas>
+            <div><div class="t2">How Your<br>AI Works</div><div class="t3">from zero to advanced, by firelight</div></div>
+          </div>
+        </button>
+        <span class="hint">Click the book to open it</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="app">
+    <div class="wrap">
+      <p class="kicker">The app</p>
+      <h2>A cave in your pocket</h2>
+      <p class="lede">Read a page, play with its wall, answer the quiz. Your knowledge badge grows as you go, and the app learns your pace to tell you how long the rest will take.</p>
+      <div class="phones">
+        <figure><div class="phone"><img src="assets/app-home.jpg" alt="Home screen with the AI knowledge badge, book progress and time left" loading="lazy"></div><figcaption><b>Your progress</b>Knowledge badge, book progress and a time-left estimate based on your own pace.</figcaption></figure>
+        <figure><div class="phone"><img src="assets/app-fire.jpg" alt="The Fire Dial: a temperature slider reshaping word chances" loading="lazy"></div><figcaption><b>167 playable walls</b>Drag, train and break every idea instead of memorising it.</figcaption></figure>
+        <figure><div class="phone"><img src="assets/app-network.jpg" alt="A neural network trained on a spiral" loading="lazy"></div><figcaption><b>Real training</b>Small networks learn right on your phone, fully offline.</figcaption></figure>
+        <figure><div class="phone"><img src="assets/app-unlock.jpg" alt="Unlock sheet: watch a short video or unlock the whole book" loading="lazy"></div><figcaption><b>Start free</b>Prologue and Chapter 1 free, Chapters 2–4 with a short video.</figcaption></figure>
+      </div>
+      <div style="margin-top:34px;display:flex;justify-content:center"><div class="storerow">
+          <a class="store" data-store="ios" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+          <a class="store" data-store="android" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
+        </div></div>
+    </div>
+  </section>
+
+  <section class="block" id="inside">
+    <div class="wrap">
+      <p class="kicker">Inside the book</p>
+      <h2>Every page has a wall you can play with</h2>
+      <p class="lede">On the left, the story: the Engineer, curious Pip, sceptical Thorn and overconfident Bragg. On the right, a wall that does something. Below, a box called <b>What's actually happening</b> with the precise version and the real terms.</p>
+      <img class="wide" src="assets/page-council.jpg" alt="A page of the book: dialogue on the left, a neural network being trained on a spiral on the right" loading="lazy">
+      <div class="shots">
+        <figure class="shot"><img src="assets/wall-fire.jpg" alt="The fire dial: temperature slider and word chances" loading="lazy"><figcaption><b>Ch 24 · The Fire Dial</b>Turn the fire and watch a storyteller's chances sharpen or flatten.</figcaption></figure>
+        <figure class="shot"><img src="assets/wall-nursery.jpg" alt="A tiny storyteller training live with a falling loss curve" loading="lazy"><figcaption><b>Ch 25 · Raising a Tiny Storyteller</b>A real network trains in front of you, from gibberish to sentences.</figcaption></figure>
+        <figure class="shot"><img src="assets/wall-attention.jpg" alt="Attention arcs between words in a sentence" loading="lazy"><figcaption><b>Ch 21 · Who Is “It”?</b>Click a word and see where its attention goes.</figcaption></figure>
+        <figure class="shot"><img src="assets/wall-diffusion.jpg" alt="A deer emerging from noise step by step" loading="lazy"><figcaption><b>Ch 37 · Sculpting from Fog</b>Watch a picture appear out of pure noise.</figcaption></figure>
+        <figure class="shot"><img src="assets/wall-matrix.jpg" alt="A cave painting of a deer bent by a matrix" loading="lazy"><figcaption><b>Ch 3 · The Tribe's Ledger</b>Bend a cave painting with four numbers.</figcaption></figure>
+        <figure class="shot"><img src="assets/wall-embeddings.jpg" alt="Words drifting into meaningful clusters" loading="lazy"><figcaption><b>Ch 20 · The Cave-Wall Map</b>A map of meaning draws itself from who-sits-with-whom.</figcaption></figure>
+        <figure class="shot"><img src="assets/wall-council.jpg" alt="Neural network decision regions on a spiral" loading="lazy"><figcaption><b>Ch 14 · The Tribal Council</b>Train councils of neurons on spirals, rings and more.</figcaption></figure>
+        <figure class="shot"><img src="assets/wall-explorer.jpg" alt="A grid explorer learning arrows toward a fire" loading="lazy"><figcaption><b>Ch 38 · Learning by Trying</b>An explorer learns the way to the fire by trial and error.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <p class="kicker">Built to last</p>
+      <h2>Ideas, not tools of the month</h2>
+      <div class="grid3" style="margin-top:20px">
+        <div class="card"><p class="n">01</p><h3>From zero</h3><p class="muted" style="margin-top:8px">Starts with sorting berries. No maths background needed; every term is introduced with a cave-life equivalent first.</p></div>
+        <div class="card"><p class="n">02</p><h3>To advanced</h3><p class="muted" style="margin-top:8px">Attention, Transformers, fine-tuning, preference training, retrieval, agents, diffusion, scaling, alignment. The real ideas, precisely.</p></div>
+        <div class="card"><p class="n">03</p><h3>Still true in ten years</h3><p class="muted" style="margin-top:8px">No product names, no libraries, no versions. It teaches how these machines work, not which button to press this year.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="syllabus">
+    <div class="wrap">
+      <p class="kicker">Syllabus</p>
+      <h2>Six fires, forty chapters</h2>
+      <p class="lede">Chapters marked <span class="free" style="margin:0">free</span> are free in the app.</p>
+      <div class="parts" id="parts"><p class="muted">Loading the syllabus…</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="buy">
+    <div class="wrap" style="text-align:center">
+      <p class="kicker">The full book</p>
+      <h2>Less than a paperback. Yours to keep.</h2>
+      <div class="price-card" style="text-align:left" id="get">
+        <div class="price"><span class="now" id="p-now">$9.99</span><span class="muted mono" style="font-size:13px">one-time, in the app</span></div>
+        <ul class="ticks">
+          <li>The Prologue and Chapter 1 free, no sign-up. Chapters 2–4 open with a short video</li>
+          <li>Unlock all 41 chapters and 167 playable walls once</li>
+          <li>One payment, no subscription, no videos, no account</li>
+          <li>Works fully offline</li>
+          <li>Every future update to this book, free</li>
+          <li>Restore your purchase on any of your phones or tablets</li>
+        </ul>
+        <div class="storerow full">
+          <a class="store" data-store="ios" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+          <a class="store" data-store="android" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
+        </div>
+        <p class="muted" style="font-size:13.5px;margin:14px 0 0">The full-book unlock is an in-app purchase through Apple or Google.</p>
+      </div>
+      <p style="margin-top:22px"><a href="play/">Or play a free chapter in your browser right now →</a></p>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <p class="kicker">Questions</p>
+      <h2>Before you ask</h2>
+      <div class="faq">
+        <details><summary>Do I need to know maths or programming?</summary><p>No. The book starts from zero. Where a formula helps, it's explained in plain words first, and you can always play with it instead of reading it.</p></details>
+        <details><summary>Is it up to date?</summary><p>It teaches the ideas that all modern AI is built from, which change slowly, rather than products and tools, which change every month. That's deliberate: the book should still be true in ten years. Updates are free.</p></details>
+        <details><summary>What do I get for free?</summary><p>The Prologue and Chapter 1, complete with every playable wall and quiz. Chapters 2, 3 and 4 each open for good after one short video. From Chapter 5, you unlock the rest of the book with a single in-app purchase, which also removes the videos.</p></details>
+        <details><summary>Does it work offline?</summary><p>Yes. The whole book is inside the app. You only need a connection to buy or restore your purchase.</p></details>
+        <details><summary>New phone, or reinstalled the app?</summary><p>Open Settings in the app and tap “Restore purchase”, signed in with the same Apple ID or Google account you bought it with.</p></details>
+        <details><summary>How does the app know how much time I have left?</summary><p>It times how long you actually spend on each page and compares that with the planned reading time. The estimate starts from the plan and adjusts to your pace as you read. Your knowledge badge grows with the pages you read and the quiz questions you get right.</p></details>
+        <details><summary>Refunds?</summary><p>Purchases are handled by Apple and Google, so refunds go through them: reportaproblem.apple.com for the App Store, or your Google Play order history.</p></details>
+        <details><summary>Does the app collect data about me?</summary><p>Your progress stays on your phone, and there are no analytics or accounts. The only ads are the optional videos that open Chapters 2–4; they come from Google AdMob, and you choose whether they may be personalised. Buying the book removes them. See the <a href="privacy/">privacy policy</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <p class="kicker">Contact</p>
+      <h2>Write to us</h2>
+      <form class="contact" id="contact-form">
+        <input name="name" placeholder="Your name" aria-label="Your name" required>
+        <input name="email" type="email" placeholder="Your email" aria-label="Your email" required>
+        <textarea name="message" rows="5" placeholder="Your message" aria-label="Your message" required></textarea>
+        <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="btns"><button class="btn" type="submit">Send</button><button class="btn ghost" type="button" id="copy-email">Copy our email instead</button></div>
+        <p class="status" id="contact-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© LilZee Studios · How Your AI Works · <a href="privacy/">Privacy</a> · <a href="terms/">Terms</a> · <a href="#contact">Contact</a></span>
+    <span>Made with ❤️ by LilZee Studios</span>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar" aria-label="Download the app"><div class="storerow">
+          <a class="store" data-store="ios" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+          <a class="store" data-store="android" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
+        </div></div>
+<script src="site.js"></script>
+</body>
+</html>

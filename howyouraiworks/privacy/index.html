@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · How Your AI Works</title>
+<meta name="description" content="How the How Your AI Works app and website handle your data.">
+<link rel="icon" href="../assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<script src="../config.js"></script>
+<script src="../analytics.js"></script>
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="brand" href="../">How Your AI Works</a><nav><a href="../privacy/" class="hide-sm">Privacy</a><a href="../terms/" class="hide-sm">Terms</a><a class="btn small" href="../#get">Get the app</a></nav></div></header>
+<main class="wrap legal">
+  <p class="kicker">Privacy policy · How Your AI Works</p>
+  <h1>Your reading stays yours</h1>
+  <p class="lede" style="margin-top:16px">Short version: no account, no analytics in the app, and your progress never leaves your phone. The only ads are optional videos that open Chapters 2–4, and buying the book removes them.</p>
+
+  <p>This policy covers the How Your AI Works app for iPhone, iPad and Android (“the app”) and this website. They are made by LilZee Studios (“we”, “us”). You can reach us at <span data-email></span>.</p>
+
+  <h3>What the app keeps on your device only</h3>
+  <p>Which pages you've reached, your quiz answers, how long you've spent in each chapter, and which chapters you've opened with a video. This powers your knowledge badge, book progress and time-left estimate. It is stored only on your device, is never sent to us, and is deleted when you uninstall the app (Settings → Reset progress clears reading progress).</p>
+
+  <h3>Purchases</h3>
+  <p>Unlocking the whole book is an in-app purchase handled by Apple (App Store) or Google (Google Play). We never see your name, email or payment details. To confirm and restore your purchase, the app uses <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener">RevenueCat</a>, which receives an anonymous app user ID, your device type and app version, and your store purchase receipts. Purchase records are kept for as long as needed to provide restores and for accounting.</p>
+
+  <h3>Optional videos (advertising)</h3>
+  <p>Chapters 2, 3 and 4 can be opened by watching a short video, served by Google AdMob, only when you tap “Watch a short video”. To show and measure these videos and prevent fraud, Google may collect your device's advertising identifier, IP address and approximate location derived from it, information about your device, ad interactions, and diagnostic data. Google may use this for personalised advertising where you allow it.</p>
+  <ul>
+    <li>Where the law requires it (for example in the EEA, the UK and Switzerland), the app asks for your consent first using Google's consent tool. You can change your choice any time in the app under Settings → Ad privacy choices.</li>
+    <li>On iPhone and iPad the app does not ask to track you, so your advertising identifier is not shared there.</li>
+    <li>You can reset or delete your advertising ID in your phone's settings.</li>
+    <li>If you unlock the whole book, no ads are requested at all.</li>
+  </ul>
+  <p>See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses information from apps that use its services</a>.</p>
+
+  <h3>What the app does not do</h3>
+  <p>No accounts or sign-up, no analytics of our own, no access to your contacts, photos, precise location, camera or microphone. We never sell your personal data.</p>
+
+  <h3>This website</h3>
+  <p>The website may use privacy-friendly, cookie-free visit statistics (aggregated page views). If you write to us, we receive your name, email and message and use them only to reply. The site is hosted on GitHub Pages, which may log IP addresses for security.</p>
+
+  <h3>Your rights</h3>
+  <p>Depending on where you live, you may have the right to access, correct or delete personal data about you, or to object to its use. Because the app keeps your reading data only on your device, uninstalling the app deletes it. For data held by Google (ads) use your Google and device settings; for purchase records or anything else, contact us at <span data-email></span> and we'll help within 30 days.</p>
+
+  <h3>Children</h3>
+  <p>The app is a general-audience educational book and is not directed at children under 13. We do not knowingly collect personal information from children. Ads are not personalised where consent has not been given.</p>
+
+  <h3>Changes</h3>
+  <p>If this policy changes, we'll update this page and the date below.</p>
+  <p class="muted" style="margin-top:34px;font-size:14px">LilZee Studios · Last updated 5 December 2026</p>
+</main>
+<footer><div class="wrap"><span>© LilZee Studios · How Your AI Works · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../#contact">Contact</a></span><span>Made with ❤️ by LilZee Studios</span></div></footer>
+<script>
+  // Fill in the contact address from config.js.
+  (function () {
+    var e = window.HYAW_CONFIG && window.HYAW_CONFIG.contactEmail, ok = e && !/REPLACE/.test(e);
+    document.querySelectorAll("[data-email]").forEach(function (el) {
+      if (ok) { el.innerHTML = '<a href="mailto:' + e + '">' + e + '</a>'; } else { el.innerHTML = 'the <a href="../#contact">contact form</a>'; }
+    });
+  })();
+</script>
+</body>
+</html>

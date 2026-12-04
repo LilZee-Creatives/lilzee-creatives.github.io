@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Use · How Your AI Works</title>
+<meta name="description" content="Terms of use for the How Your AI Works app.">
+<link rel="icon" href="../assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<script src="../config.js"></script>
+<script src="../analytics.js"></script>
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="brand" href="../">How Your AI Works</a><nav><a href="../privacy/" class="hide-sm">Privacy</a><a href="../terms/" class="hide-sm">Terms</a><a class="btn small" href="../#get">Get the app</a></nav></div></header>
+<main class="wrap legal">
+  <p class="kicker">Terms of use · How Your AI Works</p>
+  <h1>The fine print, by firelight</h1>
+  <p class="lede" style="margin-top:16px">Short version: read, play and learn as much as you like. One payment unlocks the whole book for you. Please don't copy or resell it.</p>
+
+  <p>These terms apply to the How Your AI Works app (“the app”) and this website, made by LilZee Studios (“we”, “us”). By downloading or using the app you agree to them. If you don't agree, please don't use the app.</p>
+
+  <h3>1. Your licence</h3>
+  <p>We give you a personal, non-exclusive, non-transferable licence to use the app on devices you own or control, for your own learning. You may not copy, redistribute, resell, rent or publicly perform the book's text, illustrations or interactive content, or reverse-engineer the app except where the law allows it.</p>
+
+  <h3>2. Free chapters, videos and the full book</h3>
+  <ul>
+    <li>The Prologue and Chapter 1 are free.</li>
+    <li>Chapters 2, 3 and 4 can each be opened by watching one short rewarded video to the end. A chapter opened this way stays open on that device; it may be lost if you uninstall the app or move to a new device.</li>
+    <li>“The whole book” is a one-time, non-consumable in-app purchase that unlocks every chapter and removes the videos. It is not a subscription.</li>
+  </ul>
+
+  <h3>3. Purchases, restores and refunds</h3>
+  <p>Purchases are processed by Apple or Google under their own terms, and prices are shown in the store in your currency. You can restore the purchase on your other devices signed in to the same Apple ID or Google account (Settings → Restore purchase). Refunds are handled by the store: <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a> for the App Store, or your Google Play order history.</p>
+
+  <h3>4. Educational content</h3>
+  <p>The book explains how artificial intelligence works using stories, simplified models and simulations. The simulations are teaching tools, not production systems, and the content is general education, not professional, technical, financial or legal advice. We work hard to keep it accurate but cannot guarantee it is complete or error-free.</p>
+
+  <h3>5. Updates and availability</h3>
+  <p>We may update the app to fix problems, improve chapters or keep it working with new devices. Updates to this book are free for people who bought it. We may change or stop offering the app in future, but we won't take away content you have already unlocked on a device where it is installed.</p>
+
+  <h3>6. Third-party services</h3>
+  <p>The app uses Apple or Google for payments, RevenueCat to confirm purchases, and Google AdMob for optional videos. Their own terms and privacy policies apply to those services. See our <a href="../privacy/">privacy policy</a> for what data they receive.</p>
+
+  <h3>7. No warranty</h3>
+  <p>The app is provided “as is” and “as available”. To the extent the law allows, we disclaim all warranties, express or implied, including fitness for a particular purpose and non-infringement.</p>
+
+  <h3>8. Limitation of liability</h3>
+  <p>To the extent the law allows, we are not liable for indirect, incidental or consequential losses, and our total liability for any claim relating to the app is limited to the amount you paid for it. Nothing in these terms limits rights you have under consumer law that cannot be excluded.</p>
+
+  <h3>9. Apple users</h3>
+  <p>If you downloaded the app from the App Store, these terms are between you and LilZee Studios, not Apple. Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Licensed Application End User License Agreement</a> also applies, and where they conflict for App Store users, Apple's terms on the licence take precedence. Apple has no obligation to provide maintenance or support for the app and is not responsible for any claims relating to it; Apple and its subsidiaries are third-party beneficiaries of these terms.</p>
+
+  <h3>10. Changes and governing law</h3>
+  <p>We may update these terms; the date below shows the latest version, and continuing to use the app means you accept the update. These terms are governed by the laws of India, without affecting any mandatory consumer protections of the country you live in.</p>
+
+  <h3>11. Contact</h3>
+  <p>Questions about these terms: <span data-email></span>.</p>
+  <p class="muted" style="margin-top:34px;font-size:14px">LilZee Studios · Last updated 5 December 2026</p>
+</main>
+<footer><div class="wrap"><span>© LilZee Studios · How Your AI Works · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../#contact">Contact</a></span><span>Made with ❤️ by LilZee Studios</span></div></footer>
+<script>
+  // Fill in the contact address from config.js.
+  (function () {
+    var e = window.HYAW_CONFIG && window.HYAW_CONFIG.contactEmail, ok = e && !/REPLACE/.test(e);
+    document.querySelectorAll("[data-email]").forEach(function (el) {
+      if (ok) { el.innerHTML = '<a href="mailto:' + e + '">' + e + '</a>'; } else { el.innerHTML = 'the <a href="../#contact">contact form</a>'; }
+    });
+  })();
+</script>
+</body>
+</html>

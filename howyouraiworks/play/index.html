@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fire Dial · Free Chapter · How Your AI Works</title>
+<link rel="icon" href="../assets/icon.png">
+<script src="../config.js"></script>
+<script src="../analytics.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a book read by firelight. Narration on the left page, a "cave wall" you can play with on the right. One page at a time. */
+:root{
+  --stone:#1a1613;
+  --wall:#241e19;
+  --ledge:#2f2720;
+  --line:#3f342a;
+  --chalk:#efe5d3;
+  --ash:#a69983;
+  --ochre:#dba65a;
+  --ember:#f2622e;
+  --cold:#86aebf;
+  --f-display:"Young Serif", Georgia, serif;
+  --f-body:"Literata", Georgia, serif;
+  --f-hand:"Caveat", "Segoe Print", cursive;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:
+    radial-gradient(ellipse 70% 50% at 25% 105%, rgba(242,98,46,.10), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 90% -10%, rgba(219,166,90,.05), transparent 70%),
+    var(--stone);
+  color:var(--chalk);
+  font-family:var(--f-body);
+  font-size:17px;
+  line-height:1.62;
+}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--ochre);outline-offset:3px;border-radius:4px}
+
+/* Header */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 24px;border-bottom:1px solid var(--line)}
+.book{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.book b{font-family:var(--f-display);font-weight:400;font-size:19px}
+.book span{font-family:var(--f-mono);font-size:12px;color:var(--ash);letter-spacing:.06em;text-transform:uppercase}
+.where{display:flex;align-items:center;gap:14px;font-family:var(--f-mono);font-size:12px;color:var(--ash);letter-spacing:.06em;text-transform:uppercase}
+.firechip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--chalk)}
+.firechip svg{width:12px;height:14px}
+
+/* Pages */
+main{max-width:1180px;margin:0 auto;padding:32px 24px 130px}
+.page{display:none}
+.page.active{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:44px;align-items:start}
+@media (max-width:880px){.page.active{grid-template-columns:1fr;gap:28px}}
+.story{max-width:62ch}
+.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);margin:0}
+h1{font-family:var(--f-display);font-weight:400;font-size:clamp(38px,5.4vw,60px);line-height:1.02;margin:.25em 0 .25em;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1.1;margin:.3em 0 .6em;text-wrap:balance}
+.lede{font-size:20px;color:var(--ash);margin:0 0 1.4em}
+p{margin:0 0 1em}
+.stage{font-style:italic;color:var(--ash)}
+.say{display:grid;grid-template-columns:92px 1fr;gap:12px;margin:0 0 .9em}
+.say p{margin:0}
+.who{font-family:var(--f-mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ash);padding-top:5px}
+.who.eng{color:var(--ochre)}
+@media (max-width:480px){.say{grid-template-columns:1fr;gap:0}.who{padding-top:0}}
+
+.truth{margin:1.6em 0 0;padding:16px 18px;background:var(--ledge);border-left:3px solid var(--ochre);border-radius:0 10px 10px 0}
+.truth h3{margin:0 0 .4em;font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
+.truth p{font-size:15.5px;margin:0 0 .6em}
+.truth p:last-child{margin:0}
+
+/* Cave wall (interactive panel) */
+.wall{background:var(--wall);border:1px solid var(--line);border-radius:14px;padding:22px;position:sticky;top:16px;display:flex;flex-direction:column;gap:18px}
+@media (max-width:880px){.wall{position:static}}
+.wall-label{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wall-label em{font-style:normal;color:var(--ember)}
+.scratch{font-family:var(--f-hand);font-size:clamp(26px,3vw,32px);line-height:1.2;color:var(--chalk)}
+.scratch .blank{display:inline-block;min-width:2.6em;border-bottom:2px dashed var(--ochre);color:var(--ochre)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:transparent;color:var(--chalk);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-family:var(--f-mono);font-size:12.5px;cursor:pointer}
+.chip:hover{border-color:var(--ochre)}
+.chip[aria-pressed="true"]{background:var(--ochre);border-color:var(--ochre);color:#1d150c}
+
+.bars{display:flex;flex-direction:column;gap:7px}
+.row{display:grid;grid-template-columns:104px 1fr 62px;gap:10px;align-items:center}
+.row .w{font-family:var(--f-hand);font-size:23px;line-height:1}
+.track{height:20px;background:var(--ledge);border-radius:4px;overflow:hidden;position:relative}
+.fill{height:100%;background:linear-gradient(90deg,var(--ochre),var(--ember));border-radius:4px}
+.row .pct{font-family:var(--f-mono);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.row.cut .w{color:var(--ash);text-decoration:line-through;text-decoration-color:var(--ember)}
+.row.cut .fill{background:var(--line)}
+.row.cut .pct{color:var(--ash)}
+.mark{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--chalk);opacity:.8}
+
+.ctrl{display:grid;gap:6px}
+.ctrl label{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:12.5px;color:var(--ash)}
+.ctrl label b{color:var(--chalk);font-weight:500;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--ember);height:22px}
+.scale{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--ash)}
+
+.firebox{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
+@media (max-width:480px){.firebox{grid-template-columns:1fr}}
+canvas.fire{width:150px;height:150px;display:block;border-radius:10px;background:radial-gradient(circle at 50% 85%, #2a1d14, #191410 70%)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--ledge);border-radius:8px;padding:10px 12px}
+.stat b{display:block;font-family:var(--f-mono);font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--ash);line-height:1.3;display:block}
+
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--ember);color:#1d1209;border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--chalk);border:1px solid var(--line);font-weight:400}
+.btn.ghost:hover{border-color:var(--ochre)}
+.rolled{display:flex;align-items:baseline;gap:14px;min-height:46px}
+.rolled .big{font-family:var(--f-hand);font-size:40px;color:var(--ochre);line-height:1}
+.rolled .meta{font-family:var(--f-mono);font-size:12.5px;color:var(--ash)}
+
+.tales{display:flex;flex-direction:column;gap:12px}
+.tale{background:var(--ledge);border-radius:10px;padding:12px 14px}
+.tale .tl{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ash);margin-bottom:2px}
+.tale .tl.c{color:var(--cold)} .tale .tl.h{color:var(--ember)}
+.tale .tx{font-family:var(--f-hand);font-size:26px;line-height:1.25;min-height:1.25em}
+.tx .s1{color:var(--ochre)}
+.tx .s2{color:var(--ember);text-decoration:underline wavy;text-decoration-thickness:1px;text-underline-offset:4px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ash)}
+.legend i{font-style:normal;font-family:var(--f-hand);font-size:20px}
+
+table.math{width:100%;border-collapse:collapse;font-family:var(--f-mono);font-size:13px;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+table.math th{font-weight:500;color:var(--ash);text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.math td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--ledge)}
+table.math th:first-child,table.math td:first-child{text-align:left}
+table.math td:first-child{font-family:var(--f-hand);font-size:21px}
+table.math tfoot td{color:var(--ash);border-bottom:0}
+.formula{font-family:var(--f-mono);font-size:17px;background:var(--ledge);border-radius:10px;padding:16px;text-align:center;overflow-x:auto;white-space:nowrap}
+.formula .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 6px}
+.formula .frac span:first-child{border-bottom:1px solid var(--chalk);padding:0 6px 3px}
+.formula .frac span:last-child{padding:3px 6px 0}
+.formula sup{font-size:12px}
+
+ul.learn{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.learn li{display:grid;grid-template-columns:28px 1fr;gap:8px;font-size:16px}
+ul.learn li span{font-family:var(--f-mono);font-size:12px;color:var(--ochre);padding-top:3px}
+
+.quiz{display:flex;flex-direction:column;gap:18px}
+.q p{margin:0 0 8px;font-weight:600;font-size:16px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{text-align:left;background:var(--ledge);color:var(--chalk);border:1px solid transparent;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:15px}
+.opt:hover{border-color:var(--line)}
+.opt.right{border-color:#7fb07a;background:#263224}
+.opt.wrong{border-color:var(--ember);background:#3a2219}
+.fb{font-size:14px;color:var(--ash);margin-top:6px;min-height:1em}
+.next{border:1px dashed var(--line);border-radius:12px;padding:16px 18px}
+.next .kicker{margin-bottom:4px}
+.next b{font-family:var(--f-display);font-weight:400;font-size:22px}
+
+/* Bottom navigation */
+nav.turn{position:fixed;left:0;right:0;bottom:0;background:rgba(26,22,19,.94);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:18px;z-index:5}
+.dots{display:flex;gap:8px}
+.dot{width:11px;height:11px;border-radius:50%;border:1px solid var(--ash);background:transparent;padding:0;cursor:pointer}
+.dot[aria-current="true"]{background:var(--ochre);border-color:var(--ochre)}
+.pg{font-family:var(--f-mono);font-size:12px;color:var(--ash);min-width:90px;text-align:center}
+@media (max-width:520px){.dots{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<!-- Free sample chapter from How Your AI Works. The full book is a desktop app. -->
+
+<header class="bar">
+  <a class="book" href="../" style="text-decoration:none;color:inherit"><b>How Your AI Works</b><span>Free chapter · A Playable Book</span></a>
+  <div class="where">
+    <span>Part IV · Chapter 24</span>
+    <a class="firechip" href="../#buy" style="text-decoration:none;color:var(--chalk);border-color:var(--ochre)" onclick="window.track&&window.track('buy-click',{plan:'from-sample'})">Get the full book</a>
+    <span class="firechip" title="Current fire (temperature)">
+      <svg viewBox="0 0 12 14" aria-hidden="true"><path d="M6 0C7 3 10 5 10 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z" fill="#f2622e"/></svg>
+      <span>Fire <b id="chipT">1.0</b></span>
+    </span>
+  </div>
+</header>
+
+<main>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page-1" aria-label="Page 1">
+  <div class="story">
+    <p class="kicker">Part IV · The Language Machines</p>
+    <h1>Chapter 24<br>The Fire Dial</h1>
+    <p class="lede">Why the same question can get a different answer, and who is turning the dial.</p>
+    <p class="stage">Year 2100. A cave above the old coastline. Rain outside. Three students sit around a small fire. The Engineer sits on an upturned battery crate, the kind nobody makes anymore.</p>
+    <div class="say"><span class="who eng">Engineer</span><p>“Last time we built the storyteller. A machine that reads everything said so far and guesses what comes next. Today, a confession.”</p></div>
+    <div class="say"><span class="who eng">Engineer</span><p>“It never knows the next word.”</p></div>
+    <div class="say"><span class="who">Pip</span><p>“Never?”</p></div>
+    <div class="say"><span class="who eng">Engineer</span><p>“Never. It only knows <em>chances</em>. And somewhere inside, there is a dial that decides how much it trusts those chances. The old world called it <b>temperature</b>. Out here, we’ll call it what it looks like.”</p></div>
+    <p class="stage">He drops a dry branch on the coals. The flames jump.</p>
+    <div class="say"><span class="who eng">Engineer</span><p>“The fire dial.”</p></div>
+  </div>
+  <aside class="wall">
+    <div class="wall-label"><span>In this chapter you will</span><span>8 pages · ~20 min</span></div>
+    <ul class="learn">
+      <li><span>01</span>See the chances hiding behind a single word.</li>
+      <li><span>02</span>Turn the fire and watch those chances reshape.</li>
+      <li><span>03</span>Roll the bones yourself. This is called sampling.</li>
+      <li><span>04</span>Let the storyteller run cold, normal and wild.</li>
+      <li><span>05</span>Fence the fire with top-k and top-p.</li>
+      <li><span>06</span>Read the real formula. It fits on one line.</li>
+    </ul>
+    <div class="truth">
+      <h3>Before you start</h3>
+      <p>You’ll want Chapter 7 (chances add up to 100%) and Chapter 23 (the storyteller predicts one token at a time). Nothing else.</p>
+    </div>
+    <div class="btns"><button class="btn" data-go="2">Turn the page</button></div>
+  </aside>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page-2" aria-label="Page 2">
+  <div class="story">
+    <p class="kicker">24.1</p>
+    <h2>It only knows chances</h2>
+    <p class="stage">The Engineer takes a burnt stick and scratches a sentence on the wall. He leaves the end blank.</p>
+    <div class="say"><span class="who eng">Engineer</span><p>“Ask the storyteller to finish this. It doesn’t answer with one word. It answers with every word it knows, each with a share of its belief.”</p></div>
+    <div class="say"><span class="who">Thorn</span><p>“Then it just picks <i>forest</i>. Biggest number.”</p></div>
+    <div class="say"><span class="who eng">Engineer</span><p>“It could. Always taking the biggest has a name: <b>greedy</b>. Ask a greedy storyteller the same thing a hundred times and you hear the same story a hundred times. Good for counting spears. Terrible for songs.”</p></div>
+    <div class="say"><span class="who">Bragg</span><p>“Then why not pick at random?”</p></div>
+    <div class="say"><span class="who eng">Engineer</span><p>“Pure random gives you <i>the deer ran into the grandmother</i>. We want something in between. That’s what the fire is for. First, look at the chances.”</p></div>
+    <div class="truth">
+      <h3>What’s actually happening</h3>
+      <p>For every possible next token, the model produces one raw score, called a <b>logit</b>. A function called <b>softmax</b> turns those scores into chances: a bigger score gets a bigger share, and all the shares add up to 100%.</p>
+      <p>Our wall shows six words. A real model does this across its whole vocabulary, often tens of thousands of tokens, for every single step.</p>
+    </div>
+  </div>
+  <aside class="wall">
+    <div class="wall-label"><span>The cave wall</span><span>Pick a sentence</span></div>
+    <div class="chips prompts" role="group" aria-label="Choose a sentence"></div>
+    <div class="scratch"><span class="ptext"></span> <span class="blank">?</span></div>
+    <div class="bars" id="bars-raw"></div>
+    <div class="wall-label"><span>Fire held at 1.0: the model’s own chances</span></div>
+  </aside>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="page-3" aria-label="Page 3">
+  <div class="story">
+    <p class="kicker">24.2</p>
+    <h2>Turn the fire</h2>
+    <div class="say"><span class="who eng">Engineer</span><p>“Drag the fire down. Cold fire makes the storyteller careful. The likely word gets even more likely, and the strange words fade into the dark.”</p></div>
+    <div class="say"><span class="who eng">Engineer</span><p>“Now push it up. Hot fire flattens everything. <i>Moon</i> starts to look almost as good as <i>forest</i>.”</p></div>
+    <div class="say"><span class="who">Bragg</span><p>“So a hotter fire makes it smarter!”</p></div>
+    <div class="say"><span class="who eng">Engineer</span><p>“Hotter makes it <i>braver</i>, not smarter. A brave fool is still a fool. The fire never changes what the storyteller knows. It only changes how boldly it chooses.”</p></div>
+    <div class="say"><span class="who">Pip</span><p>“What if the fire goes out completely?”</p></div>
+    <div class="say"><span class="who eng">Engineer</span><p>“Then it always takes the top word. Greedy again. Watch the left number as you go cold.”</p></div>
+    <div class="truth">
+      <h3>What’s actually happening</h3>
+      <p>Temperature divides every logit <i>before</i> softmax. Below 1, the gaps between scores grow, so the chances get sharper. Above 1, the gaps shrink, so the chances get flatter. At exactly 1 you see the model’s untouched chances.</p>
+    </div>
+  </div>
+  <aside class="wall">
+    <div class="wall-label"><span>The fire dial</span><span>Fire <em class="tval">1.0</em></span></div>
+    <div class="firebox">
+      <canvas class="fire" id="fire" width="300" height="300" aria-label="A campfire that grows with the temperature"></canvas>
+      <div class="ctrl">
+        <label for="t3">Temperature <b class="tval">1.0</b></label>
+        <input type="range" id="t3" class="tslider" min="0.1" max="3" step="0.05" value="1">
+        <div class="scale"><span>0.1 embers</span><span>1.0</span><span>3.0 blaze</span></div>
+      </div>
+    </div>
+    <div class="chips prompts" role="group" aria-label="Choose a sentence"></div>
+    <div class="scratch"><span class="ptext"></span> <span class="blank">?</span></div>
+    <div class="bars" id="bars-fire"></div>
+    <div class="stats">
+      <div class="stat"><b id="st-top">–</b><span>chance of the top word</span></div>
+      <div class="stat"><b id="st-real">–</b><span>words with a real chance (over 5%)</span></div>
+      <div class="stat"><b id="st-odd">–</b><span>chance of the strangest word</span></div>
+    </div>
+  </aside>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="page-4" aria-label="Page 4">
+  <div class="story">
+    <p class="kicker">24.3</p>
+    <h2>Rolling the bones</h2>
+    <div class="say"><span class="who eng">Engineer</span><p>“Knowing the chances is not the same as telling a story. Someone has to choose. The storyteller chooses the way our grandparents settled arguments. It rolls.”</p></div>
+    <p class="stage">He shakes a pouch of carved knucklebones.</p>
+    <div class="say"><span class="who eng">Engineer</span><p>“Each word owns a share of the bones equal to its chance. Roll once and anything can happen. Roll a hundred times and the counts start to match the chances.”</p></div>
+    <div class="say"><span class="who">Pip</span><p>“I rolled <i>forest</i> four times and then <i>moon</i>!”</p></div>
+    <div class="say"><span class="who eng">Engineer</span><p>“Rare is not the same as never. That one surprise is where both the poetry and the nonsense come from. Try it at a cold fire, then a hot one.”</p></div>
+    <div class="truth">
+      <h3>What’s actually happening</h3>
+      <p>This is <b>sampling</b>: drawing one token at random, weighted by its probability. Temperature reshapes the weights first, then the roll happens. A greedy system skips the roll and always takes the top token.</p>
+    </div>
+  </div>
+  <aside class="wall">
+    <div class="wall-label"><span>The bone pouch</span><span>Fire <em class="tval">1.0</em></span></div>
+    <div class="ctrl">
+      <label for="t4">Temperature <b class="tval">1.0</b></label>
+      <input type="range" id="t4" class="tslider" min="0.1" max="3" step="0.05" value="1">
+    </div>
+    <div class="chips prompts" role="group" aria-label="Choose a sentence"></div>
+    <div class="scratch"><span class="ptext"></span> <span class="blank" id="rollblank">?</span></div>
+    <div class="btns">
+      <button class="btn" id="roll1">Roll once</button>
+      <button class="btn ghost" id="roll100">Roll 100 times</button>
+      <button class="btn ghost" id="rollreset">Empty the pouch</button>
+    </div>
+    <div class="rolled"><span class="big" id="lastroll">&nbsp;</span><span class="meta" id="rollmeta">No rolls yet</span></div>
+    <div class="bars" id="bars-tally"></div>
+    <div class="wall-label"><span>Bar: how often it came up · White line: its chance</span></div>
+  </aside>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="page-5" aria-label="Page 5">
+  <div class="story">
+    <p class="kicker">24.4</p>
+    <h2>Three storytellers, three fires</h2>
+    <div class="say"><span class="who eng">Engineer</span><p>“A story is just this, over and over. Roll a word, add it to the story, ask for the chances again, roll again.”</p></div>
+    <div class="say"><span class="who eng">Engineer</span><p>“I’ll seat three storytellers. One by a cold fire, one by yours, one by a blaze. Same knowledge, same words. Only the fire differs.”</p></div>
+    <div class="say"><span class="who">Thorn</span><p>“The cold one says the exact same thing every time.”</p></div>
+    <div class="say"><span class="who eng">Engineer</span><p>“Reliable. And dull. Now listen to the blaze.”</p></div>
+    <div class="say"><span class="who">Bragg</span><p>“<i>The cave sang loudly past the spear.</i> That’s… actually beautiful?”</p></div>
+    <div class="say"><span class="who eng">Engineer</span><p>“Sometimes. Keep rolling and it starts shouting at the moon. A surprising word early in a sentence changes every chance after it, so one bold roll can drag the whole story sideways.”</p></div>
+    <div class="truth">
+      <h3>What’s actually happening</h3>
+      <p>Text is generated one token at a time, and each new token is fed back in as context for the next. Highlighted words below are the ones that had a low chance when they were picked.</p>
+      <p>Our toy storyteller only remembers the last word. Real ones weigh the entire conversation, which you’ll build in Chapter 26.</p>
+    </div>
+  </div>
+  <aside class="wall">
+    <div class="wall-label"><span>Around the fires</span><span>Your fire <em class="tval">1.0</em></span></div>
+    <div class="ctrl">
+      <label for="t5">Your fire <b class="tval">1.0</b></label>
+      <input type="range" id="t5" class="tslider" min="0.1" max="3" step="0.05" value="1">
+    </div>
+    <div class="btns">
+      <button class="btn" id="tell3">Tell three stories</button>
+      <button class="btn ghost" id="tell1">Ask only your fire</button>
+    </div>
+    <div class="tales">
+      <div class="tale"><div class="tl c">Cold fire · 0.2</div><div class="tx" id="tale-c"></div></div>
+      <div class="tale"><div class="tl">Your fire · <span class="tval">1.0</span></div><div class="tx" id="tale-y"></div></div>
+      <div class="tale"><div class="tl h">Blaze · 2.5</div><div class="tx" id="tale-h"></div></div>
+    </div>
+    <div class="legend"><span><i>word</i> expected</span><span><i class="tx"><span class="s1">word</span></i> under 20% chance</span><span><i class="tx"><span class="s2">word</span></i> under 5% chance</span></div>
+  </aside>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page" id="page-6" aria-label="Page 6">
+  <div class="story">
+    <p class="kicker">24.5</p>
+    <h2>Fencing the fire</h2>
+    <div class="say"><span class="who eng">Engineer</span><p>“The old engineers loved a hot fire for its ideas and hated it for its nonsense. So they built fences around it.”</p></div>
+    <div class="say"><span class="who eng">Engineer</span><p>“The first fence is a number. <b>Top-k</b>: only the k most likely words may enter the pouch. Everyone else waits outside, however hot the fire.”</p></div>
+    <div class="say"><span class="who eng">Engineer</span><p>“The second fence is smarter. <b>Top-p</b>: start with the most likely word and keep letting words in until together they hold at least p of the belief. When the storyteller is sure, the fence is tight. When it’s unsure, the fence opens wider.”</p></div>
+    <div class="say"><span class="who">Bragg</span><p>“Why not use both?”</p></div>
+    <div class="say"><span class="who eng">Engineer</span><p>“Many did. Heat for courage, fences for sense. Try a blazing fire with top-p at 0.9 and see who survives.”</p></div>
+    <div class="truth">
+      <h3>What’s actually happening</h3>
+      <p>After temperature reshapes the chances, filtering removes words outside the fence. The chances of the survivors are then rescaled so they add up to 100% again, and only then does the roll happen.</p>
+    </div>
+  </div>
+  <aside class="wall">
+    <div class="wall-label"><span>The fences</span><span>Fire <em class="tval">1.0</em></span></div>
+    <div class="ctrl">
+      <label for="t6">Temperature <b class="tval">1.0</b></label>
+      <input type="range" id="t6" class="tslider" min="0.1" max="3" step="0.05" value="1">
+    </div>
+    <div class="ctrl">
+      <label for="kk">Top-k: keep the top <b id="kval">6</b> words</label>
+      <input type="range" id="kk" min="1" max="6" step="1" value="6">
+    </div>
+    <div class="ctrl">
+      <label for="pp">Top-p: keep words until they hold <b id="pval">100%</b></label>
+      <input type="range" id="pp" min="0.1" max="1" step="0.05" value="1">
+    </div>
+    <div class="chips prompts" role="group" aria-label="Choose a sentence"></div>
+    <div class="scratch"><span class="ptext"></span> <span class="blank">?</span></div>
+    <div class="bars" id="bars-fence"></div>
+    <div class="wall-label"><span id="fencenote">All 6 words allowed in the pouch</span></div>
+  </aside>
+</section>
+
+<!-- PAGE 7 -->
+<section class="page" id="page-7" aria-label="Page 7">
+  <div class="story">
+    <p class="kicker">24.6</p>
+    <h2>The one-line spell</h2>
+    <div class="say"><span class="who eng">Engineer</span><p>“Every storyteller in the old world, from the smallest to the ones that ran on whole mountains of machines, used this same line. Learn it once and it never goes out of date.”</p></div>
+    <div class="formula" aria-label="p sub i equals e to the z sub i over T, divided by the sum over j of e to the z sub j over T">
+      p<sub>i</sub> = <span class="frac"><span>e<sup>z<sub>i</sub> / T</sup></span><span>Σ<sub>j</sub> e<sup>z<sub>j</sub> / T</sup></span></span>
+    </div>
+    <p style="margin-top:1em"><b>z</b> is a word’s raw score. <b>T</b> is the fire. Dividing by T stretches or squeezes the scores. Raising <b>e</b> to that power makes every value positive and exaggerates the leaders. Dividing by the sum makes everything add up to 1.</p>
+    <div class="truth">
+      <h3>Three things to remember</h3>
+      <p><b>T near 0:</b> nearly all the chance piles onto the top score. Systems treat 0 as “always pick the top”, since dividing by zero is not allowed.</p>
+      <p><b>T = 1:</b> the model’s own chances, untouched.</p>
+      <p><b>T very large:</b> every word drifts toward an equal share.</p>
+    </div>
+    <div class="truth">
+      <h3>Rule of thumb from the old world</h3>
+      <p>Low fire for answers that must be right and repeatable: arithmetic, code, facts. Middle fire for conversation. Higher fire for brainstorming and poems. Exact numbers vary between systems, so always test.</p>
+    </div>
+  </div>
+  <aside class="wall">
+    <div class="wall-label"><span>The spell, worked out live</span><span>Fire <em class="tval">1.0</em></span></div>
+    <div class="ctrl">
+      <label for="t7">Temperature T <b class="tval">1.0</b></label>
+      <input type="range" id="t7" class="tslider" min="0.1" max="3" step="0.05" value="1">
+    </div>
+    <div class="chips prompts" role="group" aria-label="Choose a sentence"></div>
+    <div class="scratch"><span class="ptext"></span> <span class="blank">?</span></div>
+    <div class="tablewrap">
+      <table class="math">
+        <thead><tr><th>word</th><th>score z</th><th>z / T</th><th>e<sup>z/T</sup></th><th>chance p</th></tr></thead>
+        <tbody id="mathbody"></tbody>
+        <tfoot><tr><td>sum</td><td></td><td></td><td id="mathsum"></td><td>100%</td></tr></tfoot>
+      </table>
+    </div>
+  </aside>
+</section>
+
+<!-- PAGE 8 -->
+<section class="page" id="page-8" aria-label="Page 8">
+  <div class="story">
+    <p class="kicker">24.7</p>
+    <h2>Cave wisdom</h2>
+    <ul class="learn">
+      <li><span>01</span>The storyteller never knows the next word. It knows chances.</li>
+      <li><span>02</span>Temperature reshapes those chances: cold sharpens, hot flattens.</li>
+      <li><span>03</span>Sampling rolls the bones. Rare words come up rarely, not never.</li>
+      <li><span>04</span>Top-k and top-p fence out the wildest words before the roll.</li>
+      <li><span>05</span>None of this changes what the model knows. Only how boldly it speaks.</li>
+    </ul>
+    <p class="stage" style="margin-top:1.6em">The fire has burned low. Pip is asleep against Thorn’s shoulder.</p>
+    <div class="say"><span class="who eng">Engineer</span><p>“Tomorrow we stop pretending and raise a storyteller of our own. Small. Stupid at first. You’ll watch it learn to talk.”</p></div>
+    <div class="next">
+      <p class="kicker">Next · Chapter 25 · in the full book</p>
+      <b>Raising a Tiny Storyteller</b>
+      <p style="margin:.3em 0 0;color:var(--ash);font-size:15px">Train a pocket-sized language model on cave stories and watch its babble turn into sentences.</p>
+    </div>
+    <div class="next" style="margin-top:14px;border-style:solid;border-color:var(--ochre)">
+      <p class="kicker">You just played 1 of 41 chapters</p>
+      <b>The whole book: 249 pages, 167 playable walls</b>
+      <p style="margin:.4em 0 .8em;color:var(--ash);font-size:15px">From sorting berries to attention, fine-tuning, agents and diffusion. Mac and Windows, works offline.</p>
+      <a class="btn" href="../#buy" style="text-decoration:none;display:inline-block">Get the full book</a>
+      <a class="btn ghost" href="../#syllabus" style="text-decoration:none;display:inline-block;margin-left:8px">See the syllabus</a>
+    </div>
+  </div>
+  <aside class="wall">
+    <div class="wall-label"><span>Test yourself</span><span id="score">0 of 3</span></div>
+    <div class="quiz">
+      <div class="q" data-q="1">
+        <p>1. You raise the fire from 1.0 to 2.0. What happens to the chances?</p>
+        <div class="opts">
+          <button class="opt" data-ok="0" data-why="The opposite. Heat shrinks the gaps, so the top word loses share.">The top word becomes more likely</button>
+          <button class="opt" data-ok="1" data-why="Right. Dividing scores by a bigger T shrinks the gaps between them.">The chances become flatter</button>
+          <button class="opt" data-ok="0" data-why="Temperature never changes what the model knows, only how it chooses.">The model learns new words</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+      <div class="q" data-q="2">
+        <p>2. A tool must give the same answer to a sum every time. Which fire?</p>
+        <div class="opts">
+          <button class="opt" data-ok="1" data-why="Right. A low (or zero) fire makes the choice repeatable.">Low fire</button>
+          <button class="opt" data-ok="0" data-why="A hot fire invites surprises, which is the last thing a sum needs.">High fire</button>
+          <button class="opt" data-ok="0" data-why="It matters a lot. Higher fire means more varied answers.">It doesn’t matter</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+      <div class="q" data-q="3">
+        <p>3. Chances are forest 60%, river 22%, cave 11%, fire 5%, others 2%. Top-p is 0.9. Who gets into the pouch?</p>
+        <div class="opts">
+          <button class="opt" data-ok="0" data-why="60% hasn’t reached 90% yet. Keep letting words in.">forest</button>
+          <button class="opt" data-ok="0" data-why="82% is still short of 90%. One more word is needed.">forest, river</button>
+          <button class="opt" data-ok="1" data-why="Right. 60 + 22 + 11 = 93%, the first total to reach 90%.">forest, river, cave</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+    </div>
+  </aside>
+</section>
+
+</main>
+
+<nav class="turn" aria-label="Turn pages">
+  <button class="btn ghost" id="prev">Previous</button>
+  <div class="dots" id="dots"></div>
+  <span class="pg" id="pg">Page 1 of 8</span>
+  <button class="btn" id="next">Next page</button>
+</nav>
+
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const PROMPTS={
+  deer:{label:"deer ran into…",text:"the deer ran into the",words:[["forest",3],["river",2],["cave",1.3],["fire",0.5],["mammoth",-0.5],["moon",-1.5]]},
+  spear:{label:"hunter threw his…",text:"the hunter threw his",words:[["spear",3.4],["stone",2.2],["net",1.3],["sandal",0.2],["fish",-0.3],["grandmother",-2.4]]},
+  hunt:{label:"after the hunt…",text:"after the hunt, we will",words:[["eat",3],["sleep",2.4],["dance",1.6],["sing",1.2],["count",0.3],["apologise",-1.8]]}
+};
+const state={T:1,prompt:"deer",k:6,p:1,tally:null,rolls:0,page:1};
+const PAGES=8;
+
+function softmax(z,T){const t=Math.max(T,0.01);const s=z.map(v=>v/t);const m=Math.max(...s);const e=s.map(v=>Math.exp(v-m));const sum=e.reduce((a,b)=>a+b,0);return e.map(v=>v/sum);}
+function pick(pr){let r=Math.random(),a=0;for(let i=0;i<pr.length;i++){a+=pr[i];if(r<a)return i;}return pr.length-1;}
+function pct(p){if(p>=0.995)return "100%";if(p>=0.1)return (p*100).toFixed(0)+"%";if(p>=0.001)return (p*100).toFixed(1)+"%";return "<0.1%";}
+function cur(){const P=PROMPTS[state.prompt];return {P,words:P.words.map(w=>w[0]),z:P.words.map(w=>w[1])};}
+
+function bars(el,words,probs,opt={}){
+  el.innerHTML=words.map((w,i)=>{
+    const cut=opt.cut&&opt.cut[i];
+    const shown=opt.shown?opt.shown[i]:probs[i];
+    const mark=opt.marks?`<span class="mark" style="left:${(opt.marks[i]*100).toFixed(2)}%"></span>`:"";
+    return `<div class="row${cut?" cut":""}"><span class="w">${w}</span><span class="track"><span class="fill" style="display:block;width:${(cut?0:shown*100).toFixed(2)}%"></span>${mark}</span><span class="pct">${cut?"out":pct(shown)}</span></div>`;
+  }).join("");
+}
+
+/* prompt chips */
+function renderPrompts(){
+  $$(".prompts").forEach(g=>{
+    g.innerHTML=Object.keys(PROMPTS).map(k=>`<button class="chip" data-p="${k}" aria-pressed="${k===state.prompt}">${PROMPTS[k].label}</button>`).join("");
+  });
+  $$(".ptext").forEach(e=>e.textContent=PROMPTS[state.prompt].text);
+}
+document.addEventListener("click",e=>{
+  const c=e.target.closest(".chip[data-p]");
+  if(c){state.prompt=c.dataset.p;state.tally=null;state.rolls=0;$("#lastroll").innerHTML="&nbsp;";$("#rollmeta").textContent="No rolls yet";$("#rollblank").textContent="?";renderPrompts();renderAll();}
+  const g=e.target.closest("[data-go]");
+  if(g){go(+g.dataset.go);}
+});
+
+/* temperature sliders, all synced */
+$$(".tslider").forEach(s=>s.addEventListener("input",()=>{state.T=+s.value;$$(".tslider").forEach(o=>{if(o!==s)o.value=s.value;});state.tally=null;state.rolls=0;$("#rollmeta").textContent="Fire changed. Pouch emptied.";renderAll();}));
+
+function renderAll(){
+  const {words,z}=cur();
+  const T=state.T, probs=softmax(z,T);
+  $$(".tval").forEach(e=>e.textContent=T.toFixed(T<1?2:1));
+  $("#chipT").textContent=T.toFixed(T<1?2:1);
+  /* p2 */
+  bars($("#bars-raw"),words,softmax(z,1));
+  /* p3 */
+  bars($("#bars-fire"),words,probs);
+  $("#st-top").textContent=pct(Math.max(...probs));
+  $("#st-real").textContent=probs.filter(p=>p>0.05).length+" of 6";
+  $("#st-odd").textContent=pct(Math.min(...probs));
+  drawFire(performance.now());
+  /* p4 */
+  renderTally(words,probs);
+  /* p6 */
+  renderFence(words,probs);
+  /* p7 */
+  const sc=z.map(v=>v/T), ex=sc.map(v=>Math.exp(v)), sum=ex.reduce((a,b)=>a+b,0);
+  const f=v=>v>=1000?v.toExponential(2):v>=10?v.toFixed(1):v.toFixed(3);
+  $("#mathbody").innerHTML=words.map((w,i)=>`<tr><td>${w}</td><td>${z[i].toFixed(1)}</td><td>${sc[i].toFixed(2)}</td><td>${f(ex[i])}</td><td>${pct(ex[i]/sum)}</td></tr>`).join("");
+  $("#mathsum").textContent=f(sum);
+}
+
+/* sampling */
+function renderTally(words,probs){
+  if(!state.tally)state.tally=words.map(()=>0);
+  const n=state.rolls||1;
+  bars($("#bars-tally"),words,probs,{shown:state.tally.map(c=>state.rolls?c/n:0),marks:probs});
+}
+function roll(times){
+  const {words,z}=cur();const probs=softmax(z,state.T);
+  if(!state.tally)state.tally=words.map(()=>0);
+  let last=0;for(let i=0;i<times;i++){last=pick(probs);state.tally[last]++;state.rolls++;}
+  $("#lastroll").textContent=words[last];
+  $("#rollblank").textContent=words[last];
+  $("#rollmeta").textContent=`${state.rolls} roll${state.rolls>1?"s":""} · last word had a ${pct(probs[last])} chance`;
+  renderTally(words,probs);
+}
+$("#roll1").addEventListener("click",()=>roll(1));
+$("#roll100").addEventListener("click",()=>roll(100));
+$("#rollreset").addEventListener("click",()=>{state.tally=null;state.rolls=0;$("#lastroll").innerHTML="&nbsp;";$("#rollblank").textContent="?";$("#rollmeta").textContent="No rolls yet";renderAll();});
+
+/* fences */
+$("#kk").addEventListener("input",e=>{state.k=+e.target.value;renderAll();});
+$("#pp").addEventListener("input",e=>{state.p=+e.target.value;renderAll();});
+function renderFence(words,probs){
+  const order=probs.map((p,i)=>i).sort((a,b)=>probs[b]-probs[a]);
+  const keep=new Array(words.length).fill(false);let cum=0;
+  order.forEach((idx,rank)=>{ if(rank<state.k && cum<state.p-1e-9){keep[idx]=true;cum+=probs[idx];} });
+  const tot=probs.reduce((a,p,i)=>a+(keep[i]?p:0),0);
+  const shown=probs.map((p,i)=>keep[i]?p/tot:0);
+  bars($("#bars-fence"),words,probs,{cut:keep.map(k=>!k),shown});
+  $("#kval").textContent=state.k;
+  $("#pval").textContent=Math.round(state.p*100)+"%";
+  const n=keep.filter(Boolean).length;
+  $("#fencenote").textContent=n===words.length?"All 6 words allowed in the pouch":`${n} of 6 words allowed in the pouch · survivors rescaled to 100%`;
+}
+
+/* storyteller (toy model: remembers only the last word) */
+const NOUNS=["deer","hunter","fire","river","cave","mammoth","storyteller","moon","forest","spear"];
+const VERBS=["ran","drank","slept","sang","vanished","burned","died","flowed","echoed","rose"];
+const PREPS=["into","toward","from","under","by","in","to","past","over"];
+const ADVS=["away","brightly","slowly","loudly"];
+const VOCAB=[...NOUNS,...VERBS,...PREPS,...ADVS];
+const role=w=>NOUNS.includes(w)?"noun":VERBS.includes(w)?"verb":PREPS.includes(w)?"prep":ADVS.includes(w)?"adv":"end";
+const SUBJ={deer:3,hunter:2.6,fire:2.2,river:1.6,cave:1.4,mammoth:1.2,storyteller:.8,moon:.4};
+const VERB={deer:{ran:3,drank:2.2,slept:1.4,vanished:.6,sang:-.5},hunter:{ran:2.4,slept:1.4,sang:.9,vanished:.3,burned:-1.5},fire:{burned:3,died:1.8,slept:.6,sang:.2},river:{flowed:3,sang:1,slept:.8,burned:-1},cave:{echoed:2.6,slept:2,sang:.6},mammoth:{ran:2.4,slept:1.8,vanished:1,sang:-.2},storyteller:{sang:2.6,slept:1.2,vanished:.5,burned:-1.2},moon:{rose:3,sang:1.2,slept:.9,burned:-.5},forest:{slept:1.5,sang:1.2,echoed:1,burned:.8},spear:{vanished:1.5,slept:.5,sang:-.5}};
+const AFTER={ran:{into:2.6,toward:2,away:1.8,".":.8},drank:{from:2.8,".":1.2},slept:{under:2.4,".":2.4,by:2,in:1.6},sang:{to:2.4,".":2,under:1.2},vanished:{into:2.6,".":2},burned:{".":2.5,brightly:2,under:.8},died:{".":3,slowly:1.5},flowed:{past:2.4,into:2,".":1.4,under:1},echoed:{".":2.5,loudly:1.6},rose:{over:2.6,".":1.8}};
+const ENDN={forest:2.8,river:2.4,cave:2.4,fire:2,moon:1.6,mammoth:.4,storyteller:.2};
+const END={".":3};
+function cands(t){const w=Object.keys(t),z=w.map(k=>t[k]);VOCAB.forEach(v=>{if(!(v in t)){w.push(v);z.push(-4);}});return {w,z};}
+function tell(T){
+  const out=[];let hadVerb=false;
+  const step=t=>{const {w,z}=cands(t);const pr=softmax(z,T);const i=pick(pr);return {w:w[i],p:pr[i]};};
+  out.push(step(SUBJ));
+  for(let n=0;n<13;n++){
+    const last=out[out.length-1].w, r=role(last);
+    const t=r==="noun"?(hadVerb?END:(VERB[last]||VERB.forest)):r==="verb"?AFTER[last]:r==="prep"?ENDN:END;
+    const s=step(t);
+    if(s.w===".")return {out,done:true};
+    out.push(s);
+    if(role(s.w)==="verb")hadVerb=true;
+  }
+  return {out,done:false};
+}
+function html(res){
+  return res.out.map((t,i)=>{
+    const cls=t.p<.05?"s2":t.p<.2?"s1":"";
+    const word=role(t.w)==="noun"?"the "+t.w:t.w;
+    const txt=i===0?word.charAt(0).toUpperCase()+word.slice(1):word;
+    return `<span class="${cls}" title="${pct(t.p)} chance">${txt}</span>`;
+  });
+}
+function show(el,res){
+  const parts=html(res), tail=res.done?".":" …";
+  if(reduce){el.innerHTML=parts.join(" ")+tail;return;}
+  el.innerHTML="";let i=0;
+  const tick=()=>{ if(i<parts.length){el.innerHTML=parts.slice(0,++i).join(" ");setTimeout(tick,110);} else el.innerHTML=parts.join(" ")+tail; };
+  tick();
+}
+$("#tell3").addEventListener("click",()=>{show($("#tale-c"),tell(.2));show($("#tale-y"),tell(state.T));show($("#tale-h"),tell(2.5));});
+$("#tell1").addEventListener("click",()=>show($("#tale-y"),tell(state.T)));
+
+/* fire canvas */
+const cv=$("#fire"),cx=cv.getContext("2d");let sparks=[];
+function drawFire(t){
+  const W=cv.width,H=cv.height,base=H*0.8,I=Math.min(state.T/3,1);
+  cx.clearRect(0,0,W,H);
+  // logs
+  cx.save();cx.translate(W/2,base+14);
+  cx.fillStyle="#4a3324";cx.rotate(-.22);cx.fillRect(-70,-9,140,18);cx.rotate(.44);cx.fillRect(-70,-9,140,18);cx.restore();
+  // glow
+  const g=cx.createRadialGradient(W/2,base,4,W/2,base,60+140*I);
+  g.addColorStop(0,`rgba(242,98,46,${.25+.35*I})`);g.addColorStop(1,"rgba(242,98,46,0)");
+  cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  cx.globalCompositeOperation="lighter";
+  const layers=[{s:1,c:["#b8321a","#f2622e"]},{s:.7,c:["#f2622e","#f6a04a"]},{s:.42,c:["#f6a04a","#ffe3a3"]}];
+  const h=40+190*I, w=26+44*I, tt=t/1000;
+  layers.forEach((L,li)=>{
+    for(let k=0;k<2;k++){
+      const sway=Math.sin(tt*(3+li)+k*1.7)*(4+18*I)*(reduce?0:1);
+      const hh=h*L.s*(1+(reduce?0:.08*Math.sin(tt*7+k+li))), ww=w*L.s;
+      const x=W/2+(k?-ww*.25:ww*.25)*(1-li*.3);
+      const gr=cx.createLinearGradient(0,base,0,base-hh);
+      gr.addColorStop(0,L.c[0]);gr.addColorStop(1,"rgba(255,200,120,0)");
+      cx.fillStyle=gr;cx.globalAlpha=.75;
+      cx.beginPath();cx.moveTo(x-ww,base);
+      cx.quadraticCurveTo(x-ww*1.05,base-hh*.55,x+sway,base-hh);
+      cx.quadraticCurveTo(x+ww*1.05,base-hh*.55,x+ww,base);
+      cx.closePath();cx.fill();
+    }
+  });
+  if(!reduce){
+    if(Math.random()<I*1.2)sparks.push({x:W/2+(Math.random()-.5)*w,y:base-h*.4,v:1+Math.random()*2.5*I+.5,l:1});
+    sparks.forEach(s=>{s.y-=s.v;s.x+=Math.sin(s.y/9)*.7;s.l-=.012;cx.fillStyle=`rgba(255,190,110,${Math.max(s.l,0)})`;cx.fillRect(s.x,s.y,2.5,2.5);});
+    sparks=sparks.filter(s=>s.l>0&&s.y>0);
+  }
+  cx.globalCompositeOperation="source-over";cx.globalAlpha=1;
+}
+function loop(t){ if(state.page===3)drawFire(t); requestAnimationFrame(loop); }
+if(!reduce)requestAnimationFrame(loop);
+
+/* quiz */
+$$(".q").forEach(q=>{
+  $$(".opt",q).forEach(b=>b.addEventListener("click",()=>{
+    $$(".opt",q).forEach(o=>o.classList.remove("right","wrong"));
+    b.classList.add(b.dataset.ok==="1"?"right":"wrong");
+    $(".fb",q).textContent=b.dataset.why;
+    q.dataset.solved=b.dataset.ok==="1"?"1":"";
+    $("#score").textContent=$$(".q").filter(x=>x.dataset.solved==="1").length+" of 3";
+  }));
+});
+
+/* pages */
+const dots=$("#dots");
+dots.innerHTML=Array.from({length:PAGES},(_,i)=>`<button class="dot" aria-label="Go to page ${i+1}" data-go="${i+1}"></button>`).join("");
+function go(n,push=true){
+  n=Math.max(1,Math.min(PAGES,n));state.page=n;
+  $$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+n));
+  $$(".dot").forEach((d,i)=>d.setAttribute("aria-current",i+1===n?"true":"false"));
+  $("#pg").textContent=`Page ${n} of ${PAGES}`;
+  $("#prev").disabled=n===1;$("#prev").style.opacity=n===1?.4:1;
+  $("#next").textContent=n===PAGES?"Get the full book":"Next page";
+  if(push){try{history.replaceState(null,"","#page-"+n);}catch(e){location.hash="page-"+n;}}
+  window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+  if(n===3)drawFire(performance.now());
+}
+$("#prev").addEventListener("click",()=>go(state.page-1));
+$("#next").addEventListener("click",()=>{ if(state.page===PAGES){ location.href="../#buy"; return; } go(state.page+1); });
+document.addEventListener("keydown",e=>{
+  const tag=(document.activeElement&&document.activeElement.tagName)||"";
+  if(tag==="INPUT")return;
+  if(e.key==="ArrowRight")go(state.page+1);
+  if(e.key==="ArrowLeft")go(state.page-1);
+});
+function fromHash(){const m=/^#page-(\d)$/.exec(location.hash);go(m?+m[1]:1,false);}
+window.addEventListener("hashchange",fromHash);
+
+renderPrompts();renderAll();fromHash();
+})();
+</script>
+</body>
+</html>
