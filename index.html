@@ -4,42 +4,373 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LilZee Studios</title>
-<meta name="description" content="Small, calm desktop apps that respect your work. Made with love by LilZee Studios.">
+<meta name="description" content="Beautiful, useful apps and games, built by a solo developer. Made with love by LilZee Studios.">
+<meta property="og:title" content="LilZee Studios">
+<meta property="og:description" content="Small, calm apps for desktop, mobile and the web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root { --paper:#F4F4F0; --sheet:#FBFBF9; --ink:#1E2027; --muted:#62656F; --rule:#DCDCD4; --a:#5A6BFF; --b:#A16AFF; color-scheme: light }
-  @media (prefers-color-scheme: dark) { :root { --paper:#141519; --sheet:#1B1C21; --ink:#E5E3DD; --muted:#9093A0; --rule:#2C2E35; --a:#7E8CFF; --b:#C29BFF; color-scheme: dark } }
+  :root {
+    --paper:#F6F3EC; --sheet:#FFFDF8; --ink:#2A2A33; --muted:#6E6B66; --rule:#E4DED2;
+    --a:#5A6BFF; --b:#A16AFF;
+    --sky1:#CFE3F2; --sky2:#F7E9DA; --sun:#FFD9A8;
+    --hill-far:#BCD3B4; --hill:#8FB58A; --hill-dark:#77A073;
+    --wood:#A9774E; --wood-dark:#7D5638; --roof:#C8634B; --glow:#FFC86B;
+    --cloud:#FFFFFF; --skin:#F3CFAE; --hoodie:#5A6BFF; --pants:#3B3F55;
+    --tag-bg:#EFEAE0;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper:#15161C; --sheet:#1C1D24; --ink:#EAE6DE; --muted:#9A97A3; --rule:#2D2F38;
+      --a:#7E8CFF; --b:#C29BFF;
+      --sky1:#1B2040; --sky2:#3A3354; --sun:#F4EFD8;
+      --hill-far:#2B3A3A; --hill:#2F4A3A; --hill-dark:#253C2F;
+      --wood:#8A6142; --wood-dark:#5E412C; --roof:#8E4636; --glow:#FFB84D;
+      --cloud:#4A4A6A; --skin:#E2BC9C; --hoodie:#6F7CFF; --pants:#4C5274;
+      --tag-bg:#262833;
+      color-scheme: dark;
+    }
+  }
   * { box-sizing: border-box }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; -webkit-font-smoothing: antialiased }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 72px max(20px, env(safe-area-inset-right, 0px)) 48px max(20px, env(safe-area-inset-left, 0px)) }
-  h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.1; margin: 0; letter-spacing: -.01em }
+  html { scroll-behavior: smooth }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15.5px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; -webkit-font-smoothing: antialiased }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-right, 0px)) 48px max(20px, env(safe-area-inset-left, 0px)) }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; margin: 28px auto 0; border-radius: 22px; overflow: hidden; border: 1px solid var(--rule); background: var(--sky1) }
+  .hero svg { display: block; width: 100%; height: auto }
+  .hero-text { position: absolute; left: 0; right: 0; top: 0; padding: clamp(18px, 4vw, 36px); pointer-events: none }
+  h1 { font-family: "Zen Maru Gothic", ui-rounded, system-ui, sans-serif; font-weight: 700; font-size: clamp(30px, 6vw, 54px); line-height: 1.05; margin: 0; letter-spacing: -.01em }
   .ink { background: linear-gradient(100deg, var(--a), var(--b)); -webkit-background-clip: text; background-clip: text; color: transparent }
-  .lede { color: var(--muted); max-width: 56ch; margin: 18px 0 0 }
-  h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin: 64px 0 16px }
-  .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px }
-  .app { display: flex; gap: 16px; align-items: flex-start; text-decoration: none; color: inherit; background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 20px; transition: border-color .15s, transform .15s }
-  .app:hover { border-color: var(--ink); transform: translateY(-1px) }
-  .app img { width: 52px; height: 52px; border-radius: 12px; flex: none }
-  .app b { display: block; font-size: 18px }
-  .app span { color: var(--muted); font-size: 14px }
-  footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13.5px }
+  .lede { color: var(--muted); max-width: 56ch; margin: 22px 2px 0 }
+
+  /* svg animation */
+  .cloud { animation: drift 60s linear infinite }
+  .cloud.c2 { animation-duration: 85s; animation-delay: -30s }
+  .cloud.c3 { animation-duration: 110s; animation-delay: -70s }
+  @keyframes drift { from { transform: translateX(-260px) } to { transform: translateX(1060px) } }
+  .z { font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; fill: var(--muted); opacity: 0; animation: zz 4.5s ease-in-out infinite }
+  .z2 { animation-delay: 1.5s } .z3 { animation-delay: 3s }
+  @keyframes zz { 0% { opacity: 0; transform: translate(0,0) } 20% { opacity: .9 } 100% { opacity: 0; transform: translate(22px,-46px) } }
+  .smoke { fill: var(--cloud); opacity: 0; animation: puff 5s ease-out infinite }
+  .smoke.s2 { animation-delay: 1.7s } .smoke.s3 { animation-delay: 3.4s }
+  @keyframes puff { 0% { opacity: 0; transform: translate(0,0) scale(.5) } 25% { opacity: .75 } 100% { opacity: 0; transform: translate(14px,-50px) scale(1.4) } }
+  .breathe { transform-box: fill-box; transform-origin: 50% 100%; animation: breathe 4.5s ease-in-out infinite }
+  @keyframes breathe { 50% { transform: scaleY(1.035) } }
+  .window { animation: flicker 3.2s ease-in-out infinite }
+  @keyframes flicker { 50% { opacity: .78 } }
+  .screen { animation: flicker 2.4s ease-in-out infinite }
+  .peek { animation: peek 7s ease-in-out infinite }
+  @keyframes peek { 0%, 35%, 100% { transform: translateX(0) } 45%, 60% { transform: translateX(-4px) } }
+  .flag { transform-box: fill-box; transform-origin: 0 50%; animation: wave 2.6s ease-in-out infinite }
+  @keyframes wave { 50% { transform: skewY(8deg) scaleX(.9) } }
+  .star { fill: #fff; opacity: 0 }
+  @media (prefers-color-scheme: dark) { .star { opacity: .8; animation: twinkle 3s ease-in-out infinite } .star:nth-child(2n) { animation-delay: 1.2s } .star:nth-child(3n) { animation-delay: 2.1s } }
+  @keyframes twinkle { 50% { opacity: .2 } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } .z { opacity: .7 } }
+
+  /* ---------- Path down to apps ---------- */
+  .trail { display: flex; align-items: center; gap: 10px; margin: 56px 0 18px; color: var(--muted) }
+  .trail h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 400; margin: 0; white-space: nowrap }
+  .trail::after { content: ""; flex: 1; border-top: 1px dashed var(--rule) }
+
+  /* ---------- Filters ---------- */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px }
+  .filters.small { margin-bottom: 22px }
+  .chip { font: inherit; font-size: 13px; color: var(--muted); background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 5px 13px; cursor: pointer; transition: all .15s }
+  .chip:hover { color: var(--ink); border-color: var(--ink) }
+  .chip[aria-pressed="true"] { color: var(--sheet); background: var(--ink); border-color: var(--ink) }
+  .chip .n { opacity: .6; margin-left: 4px }
+  .filters.small .chip { font-size: 12px; padding: 3px 11px }
+
+  /* ---------- App cards ---------- */
+  .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px }
+  .app { position: relative; display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: inherit; background: var(--sheet); border: 1px solid var(--rule); border-radius: 16px; padding: 20px; transition: border-color .15s, transform .15s, box-shadow .15s }
+  .app:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 6px 0 -2px var(--rule) }
+  .app .top { display: flex; gap: 14px; align-items: center }
+  .icon { width: 54px; height: 54px; border-radius: 14px; flex: none; object-fit: cover; background: linear-gradient(135deg, var(--a), var(--b)); display: grid; place-items: center; color: #fff; font: 700 22px "Zen Maru Gothic", sans-serif }
+  img.icon { background: none }
+  .app b { display: block; font-family: "Zen Maru Gothic", sans-serif; font-size: 19px; line-height: 1.2 }
+  .cat { font-size: 12px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase }
+  .app p { margin: 0; color: var(--muted); font-size: 14px }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto }
+  .tag { font-size: 11.5px; background: var(--tag-bg); color: var(--ink); border-radius: 6px; padding: 2px 8px }
+  .arrow { position: absolute; right: 18px; bottom: 16px; color: var(--muted); transition: transform .15s }
+  .app:hover .arrow { transform: translateX(3px); color: var(--ink) }
+  .empty { color: var(--muted); font-size: 14px; padding: 24px 0 }
+
+  footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13.5px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px }
+  footer a { color: inherit }
   :focus-visible { outline: 2px solid var(--a); outline-offset: 3px }
+
 </style>
 </head>
 <body>
 <main class="wrap">
-  <h1>LilZee <span class="ink">Studios</span></h1>
-  <p class="lede">Small, calm apps for Mac and Windows. They run on your computer, keep your work private, and get out of the way.</p>
 
-  <h2>Apps</h2>
-  <div class="apps">
-    <a class="app" href="/ribbon/">
-      <img src="/ribbon/assets/icon.png" alt="">
-      <div><b>Ribbon</b><span>A typewriter editor for novelists, with 100% offline AI.</span></div>
-    </a>
-  </div>
+  <!-- Hero: the studio on the hill -->
+  <section class="hero" aria-label="LilZee Studios — a cozy hut on a hill">
+    <svg viewBox="0 0 800 420" role="img" aria-label="A small hut on a grassy hill. An engineer in glasses naps against a wooden signboard with a laptop on his lap, while a little girl peeks out from behind the hut.">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="var(--sky1)"/>
+          <stop offset="1" stop-color="var(--sky2)"/>
+        </linearGradient>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="var(--glow)" stop-opacity=".55"/>
+          <stop offset="1" stop-color="var(--glow)" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
 
-  <footer>© <span id="y">2026</span> LilZee Studios · Made with ❤️ by LilZee Studios</footer>
+      <rect width="800" height="420" fill="url(#sky)"/>
+
+      <!-- stars (dark mode) -->
+      <g>
+        <circle class="star" cx="520" cy="40" r="1.4"/><circle class="star" cx="610" cy="78" r="1"/>
+        <circle class="star" cx="700" cy="30" r="1.6"/><circle class="star" cx="760" cy="110" r="1"/>
+        <circle class="star" cx="455" cy="95" r="1"/><circle class="star" cx="380" cy="60" r="1.3"/>
+        <circle class="star" cx="660" cy="150" r="1.1"/><circle class="star" cx="560" cy="130" r="1"/>
+      </g>
+
+      <!-- sun / moon -->
+      <circle cx="680" cy="78" r="30" fill="var(--sun)"/>
+
+      <!-- clouds -->
+      <g class="cloud"><g fill="var(--cloud)" opacity=".9"><ellipse cx="40" cy="150" rx="46" ry="14"/><ellipse cx="62" cy="140" rx="26" ry="16"/><ellipse cx="30" cy="143" rx="18" ry="11"/></g></g>
+      <g class="cloud c2"><g fill="var(--cloud)" opacity=".75"><ellipse cx="40" cy="205" rx="36" ry="10"/><ellipse cx="55" cy="198" rx="20" ry="12"/></g></g>
+      <g class="cloud c3"><g fill="var(--cloud)" opacity=".85"><ellipse cx="40" cy="105" rx="30" ry="9"/><ellipse cx="52" cy="99" rx="17" ry="10"/></g></g>
+
+      <!-- far hills -->
+      <path d="M0 300 C120 250 220 265 330 285 C450 305 560 245 800 270 L800 420 L0 420Z" fill="var(--hill-far)"/>
+
+      <!-- main hill -->
+      <path d="M0 420 L0 360 C120 330 230 270 420 262 C600 256 700 320 800 345 L800 420Z" fill="var(--hill)"/>
+      <!-- trail winding down toward the apps -->
+      <path d="M455 268 C470 300 420 320 430 350 C440 380 500 395 495 420" fill="none" stroke="var(--sky2)" stroke-width="9" stroke-linecap="round" opacity=".55"/>
+      <!-- grass tufts -->
+      <g stroke="var(--hill-dark)" stroke-width="2" stroke-linecap="round" fill="none">
+        <path d="M300 300 l-3 -8 M300 300 l2 -9 M300 300 l6 -6"/>
+        <path d="M600 300 l-3 -8 M600 300 l2 -9 M600 300 l6 -6"/>
+        <path d="M200 330 l-3 -8 M200 330 l2 -9"/>
+        <path d="M680 335 l-3 -8 M680 335 l3 -8"/>
+        <path d="M540 290 l-2 -7 M540 290 l3 -7"/>
+      </g>
+      <!-- little flowers -->
+      <g><circle cx="330" cy="294" r="2.5" fill="#F7B7C5"/><circle cx="575" cy="291" r="2.5" fill="#FFF1A8"/><circle cx="250" cy="318" r="2.5" fill="#FFF1A8"/><circle cx="640" cy="318" r="2.5" fill="#F7B7C5"/></g>
+
+      <g transform="translate(420 268) scale(1.4) translate(-420 -268)">
+      <!-- warm light pool -->
+      <ellipse cx="430" cy="258" rx="110" ry="40" fill="url(#glow)"/>
+
+      <!-- little girl peeking from behind the hut (head drawn behind the wall) -->
+      <g class="peek">
+        <circle cx="494" cy="247" r="8.5" fill="var(--skin)"/>
+        <path d="M485.5 246 C485 236 503 236 502.5 246 C499 241 492 240 485.5 246Z" fill="#3A2A26"/>
+        <circle cx="503" cy="240" r="3.6" fill="#3A2A26"/>
+        <circle cx="503" cy="240" r="1.4" fill="#F7A9C0" transform="translate(-2.6 -2.4)"/>
+        <circle cx="494.5" cy="248" r="1.6" fill="#2E2A30"/>
+        <circle cx="495" cy="247.4" r=".5" fill="#fff"/>
+        <circle cx="497.5" cy="251.5" r="1.6" fill="#F7A9A9" opacity=".7"/>
+      </g>
+      <!-- hut -->
+      <g>
+        <!-- chimney + smoke -->
+        <rect x="455" y="172" width="13" height="28" fill="var(--wood-dark)"/>
+        <circle class="smoke" cx="461" cy="166" r="7"/>
+        <circle class="smoke s2" cx="461" cy="166" r="7"/>
+        <circle class="smoke s3" cx="461" cy="166" r="7"/>
+        <!-- body -->
+        <rect x="380" y="210" width="110" height="56" rx="3" fill="var(--wood)"/>
+        <g stroke="var(--wood-dark)" stroke-width="1.5" opacity=".5"><line x1="380" y1="224" x2="490" y2="224"/><line x1="380" y1="238" x2="490" y2="238"/><line x1="380" y1="252" x2="490" y2="252"/></g>
+        <!-- roof -->
+        <path d="M366 214 L435 166 L504 214 Z" fill="var(--roof)" stroke="var(--wood-dark)" stroke-width="2" stroke-linejoin="round"/>
+        <!-- flag -->
+        <line x1="435" y1="166" x2="435" y2="138" stroke="var(--wood-dark)" stroke-width="2"/>
+        <path class="flag" d="M436 139 L456 145 L436 152 Z" fill="var(--a)"/>
+        <!-- window -->
+        <rect class="window" x="400" y="224" width="24" height="20" rx="2" fill="var(--glow)" stroke="var(--wood-dark)" stroke-width="2"/>
+        <line x1="412" y1="224" x2="412" y2="244" stroke="var(--wood-dark)" stroke-width="1.5"/>
+        <!-- door -->
+        <path d="M446 266 L446 234 Q458 222 470 234 L470 266 Z" fill="var(--wood-dark)"/>
+        <circle cx="465" cy="250" r="1.6" fill="var(--glow)"/>
+        <!-- lantern -->
+        <line x1="478" y1="214" x2="478" y2="222" stroke="var(--wood-dark)" stroke-width="1.5"/>
+        <rect class="window" x="474" y="222" width="8" height="10" rx="2" fill="var(--glow)"/>
+        <!-- little girl's hand on the wall corner -->
+        <g class="peek"><ellipse cx="490" cy="256" rx="2.6" ry="3.2" fill="var(--skin)"/></g>
+      </g>
+
+      <!-- signboard -->
+      <g>
+        <rect x="333" y="206" width="5" height="68" fill="var(--wood-dark)"/>
+        <rect x="292" y="190" width="88" height="26" rx="4" fill="var(--wood)" stroke="var(--wood-dark)" stroke-width="2" transform="rotate(-4 336 203)"/>
+        <text x="336" y="207" text-anchor="middle" transform="rotate(-4 336 203)" font-family="Zen Maru Gothic, sans-serif" font-weight="700" font-size="11.5" fill="#FFF6E6">LilZee Studios</text>
+      </g>
+
+      <!-- snoozing engineer, leaning on the sign post -->
+      <g>
+        <!-- legs -->
+        <path d="M322 274 C305 276 290 278 282 280" stroke="var(--pants)" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M324 278 C310 282 296 284 286 287" stroke="var(--pants)" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <ellipse cx="279" cy="280" rx="6" ry="4" fill="#3A2E28"/>
+        <ellipse cx="283" cy="287" rx="6" ry="4" fill="#3A2E28"/>
+        <!-- body (breathing) -->
+        <path class="breathe" d="M314 278 C312 262 318 250 330 248 C340 247 344 258 342 278 Z" fill="var(--hoodie)"/>
+        <!-- laptop on lap -->
+        <g transform="rotate(-8 312 268)">
+          <rect x="296" y="266" width="30" height="3" rx="1" fill="#9AA0B4"/>
+          <rect x="298" y="249" width="24" height="17" rx="2" fill="#5B6072"/>
+          <rect class="screen" x="300" y="251" width="20" height="13" rx="1" fill="#BFE6FF"/>
+          <g stroke="#5A6BFF" stroke-width="1"><line x1="302" y1="255" x2="312" y2="255"/><line x1="302" y1="258" x2="316" y2="258"/><line x1="302" y1="261" x2="308" y2="261"/></g>
+        </g>
+        <!-- arm -->
+        <path d="M322 256 C314 262 312 266 318 268" stroke="var(--hoodie)" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <!-- head, tilted in sleep -->
+        <g transform="rotate(14 330 238)">
+          <circle cx="330" cy="236" r="11" fill="var(--skin)"/>
+          <!-- short-medium hair, side-swept fringe -->
+          <path d="M318.6 236.5 C315.5 223 323 219.5 330.5 219.8 C339 220 344.5 225 341.6 235.5 C340.6 231 338.5 228.6 335.5 228.2 C331 230.6 325 231.2 321.4 230.4 C320 232 319.2 234 318.6 236.5Z" fill="#2E2A30"/>
+          <path d="M321.4 230.4 C326 228 331 226.5 336.5 227.8 C334 231 328 233 323.5 232.6 Z" fill="#2E2A30"/>
+          <path d="M318.6 236.5 L318.2 239.5 L319.8 238.6 Z" fill="#2E2A30"/>
+          <path d="M341.6 235.5 L342.2 238.8 L340.6 238 Z" fill="#2E2A30"/>
+          <!-- closed eyes -->
+          <path d="M324.5 239 q2.5 1.8 5 0" stroke="#2E2A30" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <path d="M331.5 239 q2.5 1.8 5 0" stroke="#2E2A30" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <!-- glasses -->
+          <g stroke="#2E2A30" stroke-width="1" fill="#FFFFFF" fill-opacity=".18">
+            <rect x="322.8" y="235" width="8.2" height="6.6" rx="2.6"/>
+            <rect x="329.8" y="235" width="8.2" height="6.6" rx="2.6" transform="translate(.4 0)"/>
+          </g>
+          <line x1="319" y1="237" x2="322.8" y2="237.6" stroke="#2E2A30" stroke-width="1"/>
+          <line x1="338.6" y1="237.6" x2="342" y2="237" stroke="#2E2A30" stroke-width="1"/>
+          <circle cx="323" cy="244" r="1.8" fill="#F7A9A9" opacity=".6"/>
+          <circle cx="338" cy="244" r="1.8" fill="#F7A9A9" opacity=".6"/>
+        </g>
+        <!-- mug -->
+        <rect x="346" y="272" width="8" height="9" rx="1.5" fill="#F4EFE6" stroke="var(--wood-dark)" stroke-width="1"/>
+        <!-- Zzz -->
+        <text class="z" x="350" y="228" font-size="13">z</text>
+        <text class="z z2" x="350" y="228" font-size="16">z</text>
+        <text class="z z3" x="350" y="228" font-size="20">Z</text>
+      </g>
+      </g>
+    </svg>
+
+    <div class="hero-text">
+      <h1>LilZee <span class="ink">Studios</span></h1>
+    </div>
+  </section>
+
+  <p class="lede">Beautiful, useful apps and games, built by a solo developer. Thoughtful experiences for desktop, mobile and the web, designed to make everyday things better. Follow the trail down to explore what's been built so far.</p>
+
+  <!-- Apps -->
+  <div class="trail" id="apps"><h2>Apps</h2></div>
+  <div class="filters" id="catFilters" role="group" aria-label="Filter by category"></div>
+  <div class="filters small" id="platFilters" role="group" aria-label="Filter by platform"></div>
+  <div class="apps" id="appGrid"></div>
+  <p class="empty" id="empty" hidden>Nothing here yet. The engineer is still napping on it.</p>
+
+  <footer>
+    <span>© <span id="y">2026</span> LilZee Studios · Made with ❤️ by LilZee Studios</span>
+    <span>lilzeestudios.com</span>
+  </footer>
 </main>
-<script>document.getElementById("y").textContent = new Date().getFullYear()</script>
+
+<script>
+/* ============================================================
+   ADD NEW APPS HERE. One object per app, newest first.
+   category: one of the CATEGORIES below (add a new one if needed)
+   platforms: any of "Web", "Mac", "Windows", "Linux", "iOS", "Android"
+   icon: optional path; if missing or broken, a letter tile is shown
+   ============================================================ */
+const APPS = [
+  {
+    name: "How Your AI Works",
+    href: "/howyouraiworks/",
+    icon: "/assets/icons/howyouraiworks.png",
+    category: "Education",
+    platforms: ["iOS", "Android"],
+    blurb: "A playable book that teaches how AI works, from the basics to fine-tuning, with pages you can poke at."
+  },
+  {
+    name: "Ribbon",
+    href: "/ribbon/",
+    icon: "/assets/icons/ribbon.png",
+    category: "Productivity",
+    platforms: ["Mac", "Windows"],
+    blurb: "A typewriter editor for novelists, with 100% offline AI."
+  }
+];
+
+const CATEGORIES = ["Productivity", "Education", "Games", "Creative", "Utilities"];
+const PLATFORM_ORDER = ["Web", "Mac", "Windows", "Linux", "iOS", "Android"];
+
+const grid = document.getElementById("appGrid");
+const empty = document.getElementById("empty");
+let cat = "All", plat = "All";
+
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c])) }
+
+function chips(el, values, counts, current, onPick) {
+  el.innerHTML = "";
+  ["All", ...values].forEach(v => {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.type = "button";
+    b.setAttribute("aria-pressed", v === current);
+    b.innerHTML = esc(v) + (v === "All" ? "" : `<span class="n">${counts[v]}</span>`);
+    b.onclick = () => onPick(v);
+    el.appendChild(b);
+  });
+}
+
+function renderFilters() {
+  const catCounts = {}, platCounts = {};
+  APPS.forEach(a => {
+    catCounts[a.category] = (catCounts[a.category] || 0) + 1;
+    a.platforms.forEach(p => platCounts[p] = (platCounts[p] || 0) + 1);
+  });
+  // only show categories/platforms that have at least one app
+  const cats = [...CATEGORIES.filter(c => catCounts[c]), ...Object.keys(catCounts).filter(c => !CATEGORIES.includes(c))];
+  const plats = [...PLATFORM_ORDER.filter(p => platCounts[p]), ...Object.keys(platCounts).filter(p => !PLATFORM_ORDER.includes(p))];
+  chips(document.getElementById("catFilters"), cats, catCounts, cat, v => { cat = v; update() });
+  chips(document.getElementById("platFilters"), plats, platCounts, plat, v => { plat = v; update() });
+}
+
+function platformLabel(a) {
+  const p = a.platforms;
+  const tags = [];
+  if (p.includes("Mac") || p.includes("Windows") || p.includes("Linux")) tags.push("Desktop app");
+  if (p.includes("iOS") || p.includes("Android")) tags.push("Mobile app");
+  if (p.includes("Web")) tags.push("Web app");
+  return tags;
+}
+
+function renderApps() {
+  const list = APPS.filter(a => (cat === "All" || a.category === cat) && (plat === "All" || a.platforms.includes(plat)));
+  grid.innerHTML = list.map(a => `
+    <a class="app" href="${esc(a.href)}" aria-label="${esc(a.name)} — ${esc(a.blurb)}">
+      <div class="top">
+        ${a.icon
+          ? `<img class="icon" src="${esc(a.icon)}" alt="" onerror="this.outerHTML='<span class=&quot;icon&quot;>${esc(a.name[0])}</span>'">`
+          : `<span class="icon">${esc(a.name[0])}</span>`}
+        <div><b>${esc(a.name)}</b><span class="cat">${esc(a.category)}</span></div>
+      </div>
+      <p>${esc(a.blurb)}</p>
+      <div class="tags">
+        ${platformLabel(a).map(t => `<span class="tag">${t}</span>`).join("")}
+        ${a.platforms.map(p => `<span class="tag">${esc(p)}</span>`).join("")}
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>`).join("");
+  empty.hidden = list.length > 0;
+}
+
+function update() { renderFilters(); renderApps() }
+update();
+document.getElementById("y").textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
