@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel Trainer — learn pixel art for real</title>
+<meta name="description" content="Learn pixel art step by step and color 100 pixel masterpieces by number. Your pocket pixel-art coach.">
+<meta property="og:title" content="Pixel Trainer — learn pixel art for real"><meta property="og:image" content="assets/icon.png">
+<link rel="icon" href="assets/icon.png"><link rel="stylesheet" href="style.css"><script src="config.js"></script></head><body>
+<div class="wrap">
+<header><img src="assets/icon.png" alt=""><b>PIXEL TRAINER</b></header>
+<section class="hero"><div>
+<h1>Learn pixel art.<br><em>For real.</em></h1>
+<p class="lead">Rebuild any sprite layer by layer, color 100 pixel masterpieces by number, remix palettes with a color coach and get feedback on your own art.</p>
+<div class="btns"><a id="ios" class="btn" href="#">Download on the App Store</a><a id="android" class="btn alt" href="#">Get it on Google Play</a></div>
+</div><div class="shots"><img src="assets/01-color-by-number.jpg" alt="Color by number"><img src="assets/02-learn-for-real.jpg" alt="Step-by-step practice"><img src="assets/06-remix.jpg" alt="Recolor mode"></div></section>
+<section class="grid">
+<div class="card"><h3>🎨 Tap. Color. Wow.</h3><p>100 color-by-number pictures, from 8×8 hearts to 48×36 scenes, numbered in an artist's painting order.</p></div>
+<div class="card"><h3>🧱 Any art → a lesson</h3><p>Import a sprite. It's split into base, shadows, highlights and outline, then you rebuild it cell by cell.</p></div>
+<div class="card"><h3>🚀 Copying to creating</h3><p>Guided → Hint → Memory → Free. The help fades as you improve, and color quizzes train your eye.</p></div>
+</section>
+<footer>Made with ❤️ by LilZee Studios · <a href="privacy/">Privacy</a> · <a href="terms/">Terms</a> · <a id="mail" href="#">Contact</a></footer>
+</div>
+<script>
+const c=window.PT_CONFIG||{};
+for (const [id,url] of [['ios',c.appStore],['android',c.playStore]]){const a=document.getElementById(id);if(url){a.href=url}else{a.classList.add('off');a.textContent+=' (soon)'}}
+document.getElementById('mail').href='mailto:'+(c.email||'support@lilzeestudios.com');
+</script></body></html>
