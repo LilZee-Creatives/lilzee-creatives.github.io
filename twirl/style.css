@@ -1,0 +1,16 @@
+@font-face{font-family:Patrick;src:url(img/PatrickHand.ttf);font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(#1b1b1f30 1.3px,transparent 1.5px) 50% 0/22px 22px #fff;color:#1b1b1f;font:20px/1.5 Patrick,system-ui,sans-serif}
+@font-face{font-family:Anton;src:url(img/anton.woff2);font-display:swap}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.1;text-transform:uppercase;text-wrap:balance}
+h1{font-size:clamp(46px,9vw,88px);margin:0}h2{font-size:clamp(25px,3.4vw,31px);margin:0 0 8px}
+a{color:#1f4fd8}a:focus-visible{outline:3px solid #1f4fd8;outline-offset:3px}img{max-width:100%}
+main{max-width:1040px;margin:auto;padding:40px 20px;text-align:center}
+.hero img{width:min(460px,84vw)}.hero p{font-size:24px;max-width:34em;margin:14px auto 24px}
+.go{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.go a{min-width:230px;padding:13px 22px;border:2.5px solid;border-radius:16px;background:#1b1b1f;color:#fff;border-color:#1b1b1f;text-decoration:none;font-size:22px}
+.go .soon{background:#fff;color:#1b1b1f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px;margin:64px 0}
+.grid div{border:2.5px solid;border-radius:16px;background:#fff;padding:22px}.grid img{height:220px;object-fit:contain}.grid p{margin:0}
+footer{padding:26px 20px 40px;text-align:center}footer a{margin:0 10px}
+.text{max-width:720px;text-align:left}.text h1{font-size:54px}.text h2{font-size:31px;margin-top:34px}
