@@ -6,7 +6,7 @@
 <title>LilZee Studios</title>
 <meta name="description" content="Beautiful, useful apps and games, built by a solo developer. Made with love by LilZee Studios.">
 <meta property="og:title" content="LilZee Studios">
-<meta property="og:description" content="Small, calm apps for desktop, mobile and the web.">
+<meta property="og:description" content="Beautiful, useful apps and games, built by a solo developer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
@@ -71,40 +71,47 @@
   @keyframes twinkle { 50% { opacity: .2 } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } .z { opacity: .7 } }
 
-  /* ---------- Path down to apps ---------- */
-  .trail { display: flex; align-items: center; gap: 10px; margin: 56px 0 18px; color: var(--muted) }
-  .trail h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 400; margin: 0; white-space: nowrap }
-  .trail::after { content: ""; flex: 1; border-top: 1px dashed var(--rule) }
+  /* ---------- Hero joins the night sky ---------- */
+  .hero { border-radius: 22px 22px 0 0; border-bottom: 0 }
 
-  /* ---------- Filters ---------- */
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px }
-  .filters.small { margin-bottom: 22px }
-  .chip { font: inherit; font-size: 13px; color: var(--muted); background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 5px 13px; cursor: pointer; transition: all .15s }
-  .chip:hover { color: var(--ink); border-color: var(--ink) }
-  .chip[aria-pressed="true"] { color: var(--sheet); background: var(--ink); border-color: var(--ink) }
-  .chip .n { opacity: .6; margin-left: 4px }
-  .filters.small .chip { font-size: 12px; padding: 3px 11px }
-
-  /* ---------- App cards ---------- */
-  .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px }
-  .app { position: relative; display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: inherit; background: var(--sheet); border: 1px solid var(--rule); border-radius: 16px; padding: 20px; transition: border-color .15s, transform .15s, box-shadow .15s }
-  .app:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 6px 0 -2px var(--rule) }
-  .app .top { display: flex; gap: 14px; align-items: center }
-  .icon { width: 54px; height: 54px; border-radius: 14px; flex: none; object-fit: cover; background: linear-gradient(135deg, var(--a), var(--b)); display: grid; place-items: center; color: #fff; font: 700 22px "Zen Maru Gothic", sans-serif }
-  img.icon { background: none }
-  .app b { display: block; font-family: "Zen Maru Gothic", sans-serif; font-size: 19px; line-height: 1.2 }
-  .cat { font-size: 12px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase }
-  .app p { margin: 0; color: var(--muted); font-size: 14px }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto }
-  .tag { font-size: 11.5px; background: var(--tag-bg); color: var(--ink); border-radius: 6px; padding: 2px 8px }
-  .arrow { position: absolute; right: 18px; bottom: 16px; color: var(--muted); transition: transform .15s }
-  .app:hover .arrow { transform: translateX(3px); color: var(--ink) }
-  .empty { color: var(--muted); font-size: 14px; padding: 24px 0 }
-
-  footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13.5px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px }
-  footer a { color: inherit }
-  :focus-visible { outline: 2px solid var(--a); outline-offset: 3px }
-
+  /* ---------- Night sky ---------- */
+  .night { position: relative; overflow: hidden; border: 1px solid var(--rule); border-top: 0; border-radius: 0 0 22px 22px; padding: 120px clamp(16px, 4vw, 40px) 36px; color: #EDEAF7;
+    background: linear-gradient(var(--hill) 0, var(--hill) 8px, #E8B7A0 48px, #8C6E9E 130px, #3B3A6B 250px, #1C1F42 470px, #12142C) }
+  @media (prefers-color-scheme: dark) { .night { background: linear-gradient(var(--hill) 0, var(--hill) 8px, #5B4A6E 60px, #2E2D55 200px, #1A1C3D 420px, #101226) } }
+  .stars { position: absolute; inset: 0; pointer-events: none }
+  .stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: .8; animation: twinkle 3.2s ease-in-out infinite }
+  .moon { position: absolute; right: clamp(20px, 6vw, 64px); top: 170px; width: 64px; height: 64px }
+  .intro { position: relative; text-align: center; max-width: 600px; margin: 0 auto }
+  .kicker { margin: 0; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #C9C3E6 }
+  .night h2 { margin: 6px 0 10px; font: 700 clamp(26px, 4.4vw, 38px)/1.15 "Zen Maru Gothic", ui-rounded, system-ui, sans-serif; color: #fff }
+  .intro p.lede { margin: 0 auto; color: #D8D3EE; font-size: 14.5px; max-width: 58ch }
+  .sky { position: relative; margin-top: 20px; min-height: 360px }
+  .sky svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible }
+  .orb { position: absolute; transform: translate(-50%, -50%); background: none; border: 0; padding: 6px; cursor: pointer; color: #fff; font: inherit; border-radius: 16px }
+  .orb .bob { display: flex; flex-direction: column; align-items: center; gap: 8px; animation: bob 6s ease-in-out infinite }
+  @keyframes bob { 50% { transform: translateY(-9px) } }
+  .ring { display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; transition: transform .2s, box-shadow .2s }
+  .orb:hover .ring { transform: scale(1.06) }
+  .ring img, .ring .letter { width: 60px; height: 60px; border-radius: 16px }
+  .ring .letter { display: grid; place-items: center; background: linear-gradient(135deg, var(--a), var(--b)); font: 700 24px "Zen Maru Gothic", sans-serif }
+  .orb .nm { font: 700 16px/1.15 "Zen Maru Gothic", ui-rounded, system-ui, sans-serif; text-align: center; max-width: 150px }
+  .orb .ct { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: #C9C3E6; margin-top: -4px }
+  .soon { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; color: #B9B3D8; font-size: 12.5px; white-space: nowrap }
+  .soon span { width: 26px; height: 26px; border-radius: 50%; border: 1.5px dashed #9D97C4 }
+  .card { position: relative; scroll-margin-bottom: 20px; max-width: 680px; margin: 8px auto 0; background: rgba(255,253,248,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 18px; padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: center }
+  .card .ic { width: 72px; height: 72px; border-radius: 18px; flex: none }
+  .card .body { flex: 1 1 280px; min-width: 0 }
+  .card h3 { margin: 0; font: 700 24px/1.15 "Zen Maru Gothic", ui-rounded, system-ui, sans-serif; color: #fff }
+  .card h3 small { font: 400 11.5px ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: #C9C3E6; margin-left: 8px }
+  .card p { margin: 6px 0 10px; font-size: 14px; color: #E2DEF2 }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px }
+  .tag { font-size: 11.5px; background: rgba(255,255,255,.12); color: #F1EEFA; border-radius: 6px; padding: 2px 8px }
+  .open { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 12px; background: #FFE7B0; color: #2A2340; text-decoration: none; font-weight: 600 }
+  .open:hover { background: #FFDC8E }
+  .hint { position: relative; text-align: center; margin: 14px 0 0; font-size: 12.5px; color: #B9B3D8 }
+  footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13.5px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px }
+  :focus-visible { outline: 2px solid #FFE7B0; outline-offset: 3px }
+  @media (max-width: 520px) { .ring { width: 78px; height: 78px } .ring img, .ring .letter { width: 50px; height: 50px; border-radius: 13px } .orb .nm { font-size: 14px; max-width: 130px } .card { padding: 18px } .moon { top: 56px; width: 44px; height: 44px } .open { width: 100% ; justify-content: center } }
 </style>
 </head>
 <body>
@@ -263,14 +270,24 @@
     </div>
   </section>
 
-  <p class="lede">Beautiful, useful apps and games, built by a solo developer. Thoughtful experiences for desktop, mobile and the web, designed to make everyday things better. Follow the trail down to explore what's been built so far.</p>
+  <!-- Night sky: the apps come out like stars -->
+  <section class="night" id="apps" aria-labelledby="apps-title">
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <svg class="moon" viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="26" fill="#F4EFD8"/><circle cx="47" cy="27" r="24" fill="#2E2D58"/></svg>
 
-  <!-- Apps -->
-  <div class="trail" id="apps"><h2>Apps</h2></div>
-  <div class="filters" id="catFilters" role="group" aria-label="Filter by category"></div>
-  <div class="filters small" id="platFilters" role="group" aria-label="Filter by platform"></div>
-  <div class="apps" id="appGrid"></div>
-  <p class="empty" id="empty" hidden>Nothing here yet. The engineer is still napping on it.</p>
+    <div class="intro">
+      <p class="kicker">When the engineer falls asleep</p>
+      <h2 id="apps-title">The apps come out like stars</h2>
+      <p class="lede">Beautiful, useful apps and games, built by a solo developer. Thoughtful experiences for desktop, mobile and the web, designed to make everyday things better.</p>
+    </div>
+
+    <div class="sky" id="skyField" role="group" aria-label="Apps">
+      <svg class="lines" id="lines" aria-hidden="true"></svg>
+    </div>
+
+    <div class="card" id="card" aria-live="polite"></div>
+    <p class="hint">Tap a star to see its app.</p>
+  </section>
 
   <footer>
     <span>© <span id="y">2026</span> LilZee Studios · Made with ❤️ by LilZee Studios</span>
@@ -281,18 +298,29 @@
 <script>
 /* ============================================================
    ADD NEW APPS HERE. One object per app, newest first.
-   category: one of the CATEGORIES below (add a new one if needed)
-   platforms: any of "Web", "Mac", "Windows", "Linux", "iOS", "Android"
-   icon: optional path; if missing or broken, a letter tile is shown
+   Each app becomes a star; the sky grows to fit.
+   category: Productivity, Education, Games, Creative, ...
+   platforms: any of "Web", "Mac", "Windows", "Linux", "iOS", "iPad", "Android"
+   glow: optional colour for the star's halo
    ============================================================ */
 const APPS = [
+  {
+    name: "Twirl",
+    href: "/twirl/",
+    icon: "/twirl/img/icon.png",
+    category: "Creative",
+    platforms: ["iOS", "iPad", "Android"],
+    blurb: "Turn your finger into a 3D pen. Draw in 3D, spin it into a video, or export a 3D file.",
+    glow: "rgba(110,210,200,.55)"
+  },
   {
     name: "Pixel Trainer",
     href: "/pixeltrainer/",
     icon: "/pixeltrainer/assets/icon.png",
     category: "Creative",
     platforms: ["iOS", "Android"],
-    blurb: "Learn pixel art step by step, then color 100 pixel masterpieces by number. Your pocket pixel-art coach."
+    blurb: "Learn pixel art step by step, then color 100 pixel masterpieces by number. Your pocket pixel-art coach.",
+    glow: "rgba(170,140,255,.6)"
   },
   {
     name: "How Your AI Works",
@@ -300,7 +328,8 @@ const APPS = [
     icon: "/assets/icons/howyouraiworks.png",
     category: "Education",
     platforms: ["iOS", "Android"],
-    blurb: "A playable book that teaches how AI works, from the basics to fine-tuning, with pages you can poke at."
+    blurb: "A playable book that teaches how AI works, from the basics to fine-tuning, with pages you can poke at.",
+    glow: "rgba(255,150,80,.55)"
   },
   {
     name: "Ribbon",
@@ -308,76 +337,133 @@ const APPS = [
     icon: "/assets/icons/ribbon.png",
     category: "Productivity",
     platforms: ["Mac", "Windows"],
-    blurb: "A typewriter editor for novelists, with 100% offline AI."
+    blurb: "A typewriter editor for novelists, with 100% offline AI.",
+    glow: "rgba(140,150,255,.55)"
   }
 ];
+const SHOW_COMING_SOON = true;
 
-const CATEGORIES = ["Productivity", "Education", "Games", "Creative", "Utilities"];
-const PLATFORM_ORDER = ["Web", "Mac", "Windows", "Linux", "iOS", "Android"];
-
-const grid = document.getElementById("appGrid");
-const empty = document.getElementById("empty");
-let cat = "All", plat = "All";
+const DEFAULT_GLOWS = ["rgba(110,210,200,.55)", "rgba(170,140,255,.6)", "rgba(255,150,80,.55)", "rgba(140,150,255,.55)", "rgba(255,180,200,.55)", "rgba(255,220,120,.55)"];
+const sky = document.getElementById("skyField"), lines = document.getElementById("lines"), card = document.getElementById("card");
+let picked = 0;
 
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c])) }
 
-function chips(el, values, counts, current, onPick) {
-  el.innerHTML = "";
-  ["All", ...values].forEach(v => {
-    const b = document.createElement("button");
-    b.className = "chip";
-    b.type = "button";
-    b.setAttribute("aria-pressed", v === current);
-    b.innerHTML = esc(v) + (v === "All" ? "" : `<span class="n">${counts[v]}</span>`);
-    b.onclick = () => onPick(v);
-    el.appendChild(b);
+function kindTags(p) {
+  const t = [];
+  if (p.some(x => ["Mac", "Windows", "Linux"].includes(x))) t.push("Desktop app");
+  if (p.some(x => ["iOS", "iPad", "Android"].includes(x))) t.push("Mobile app");
+  if (p.includes("Web")) t.push("Web app");
+  return t;
+}
+
+function iconHTML(a, cls) {
+  return a.icon
+    ? `<img class="${cls}" src="${esc(a.icon)}" alt="" onerror="this.outerHTML='<span class=&quot;${cls} letter&quot;>${esc(a.name[0])}</span>'">`
+    : `<span class="${cls} letter">${esc(a.name[0])}</span>`;
+}
+
+/* Build the stars (once) */
+const orbs = APPS.map((a, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "orb";
+  b.setAttribute("aria-label", `${a.name}, ${a.category}`);
+  b.innerHTML = `<span class="bob" style="animation-delay:${-i * 1.5}s">
+      <span class="ring">${iconHTML(a, "")}</span>
+      <span class="nm">${esc(a.name)}</span><span class="ct">${esc(a.category)}</span>
+    </span>`;
+  b.onclick = () => { picked = i; paint(); showCard(); };
+  sky.appendChild(b);
+  return b;
+});
+let soon = null;
+if (SHOW_COMING_SOON) {
+  soon = document.createElement("div");
+  soon.className = "soon";
+  soon.setAttribute("aria-hidden", "true");
+  soon.innerHTML = "<span></span>a new star soon";
+  sky.appendChild(soon);
+}
+
+/* Lay the stars out in a winding constellation that fits any width */
+function layout() {
+  const W = sky.clientWidth;
+  const cols = W >= 820 ? 4 : W >= 520 ? 3 : 2;
+  const rowH = W >= 520 ? 200 : 180;
+  const cellW = W / cols;
+  const slots = APPS.length + (soon ? 1 : 0);
+  const pts = [];
+  for (let i = 0; i < slots; i++) {
+    const row = Math.floor(i / cols);
+    const k = i % cols;
+    const col = row % 2 === 0 ? k : cols - 1 - k;           // snake, so the line flows
+    const jitter = (((i * 37) % 21) - 10) / 100 * cellW;     // gentle, repeatable scatter
+    const x = (col + 0.5) * cellW + jitter;
+    const y = row * rowH + 80 + (col % 2 ? 56 : 0);
+    pts.push([Math.round(x), Math.round(y)]);
+  }
+  orbs.forEach((b, i) => { b.style.left = pts[i][0] + "px"; b.style.top = pts[i][1] + "px"; });
+  if (soon) { const p = pts[pts.length - 1]; soon.style.left = p[0] + "px"; soon.style.top = p[1] + "px"; }
+  const rows = Math.ceil(slots / cols);
+  sky.style.height = (rows - 1) * rowH + 80 + 56 + 90 + "px";
+  const main = pts.slice(0, APPS.length).map(p => p.join(",")).join(" ");
+  let svg = `<polyline points="${main}" fill="none" stroke="#C9C3E6" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="3 6"/>`;
+  if (soon && APPS.length) {
+    const a = pts[APPS.length - 1], b = pts[pts.length - 1];
+    svg += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#C9C3E6" stroke-opacity=".25" stroke-width="1.2" stroke-dasharray="3 6"/>`;
+  }
+  lines.innerHTML = svg;
+}
+
+/* Highlight the chosen star and fill the card */
+function paint() {
+  orbs.forEach((b, i) => {
+    const a = APPS[i], on = i === picked, glow = a.glow || DEFAULT_GLOWS[i % DEFAULT_GLOWS.length];
+    b.setAttribute("aria-pressed", on);
+    b.querySelector(".ring").style.cssText =
+      `background: radial-gradient(circle, ${glow} 0%, rgba(255,255,255,0) 70%); box-shadow: 0 0 0 ${on ? 3 : 0}px rgba(255,236,190,.85), 0 0 40px ${glow}`;
   });
-}
-
-function renderFilters() {
-  const catCounts = {}, platCounts = {};
-  APPS.forEach(a => {
-    catCounts[a.category] = (catCounts[a.category] || 0) + 1;
-    a.platforms.forEach(p => platCounts[p] = (platCounts[p] || 0) + 1);
-  });
-  // only show categories/platforms that have at least one app
-  const cats = [...CATEGORIES.filter(c => catCounts[c]), ...Object.keys(catCounts).filter(c => !CATEGORIES.includes(c))];
-  const plats = [...PLATFORM_ORDER.filter(p => platCounts[p]), ...Object.keys(platCounts).filter(p => !PLATFORM_ORDER.includes(p))];
-  chips(document.getElementById("catFilters"), cats, catCounts, cat, v => { cat = v; update() });
-  chips(document.getElementById("platFilters"), plats, platCounts, plat, v => { plat = v; update() });
-}
-
-function platformLabel(a) {
-  const p = a.platforms;
-  const tags = [];
-  if (p.includes("Mac") || p.includes("Windows") || p.includes("Linux")) tags.push("Desktop app");
-  if (p.includes("iOS") || p.includes("Android")) tags.push("Mobile app");
-  if (p.includes("Web")) tags.push("Web app");
-  return tags;
-}
-
-function renderApps() {
-  const list = APPS.filter(a => (cat === "All" || a.category === cat) && (plat === "All" || a.platforms.includes(plat)));
-  grid.innerHTML = list.map(a => `
-    <a class="app" href="${esc(a.href)}" aria-label="${esc(a.name)} — ${esc(a.blurb)}">
-      <div class="top">
-        ${a.icon
-          ? `<img class="icon" src="${esc(a.icon)}" alt="" onerror="this.outerHTML='<span class=&quot;icon&quot;>${esc(a.name[0])}</span>'">`
-          : `<span class="icon">${esc(a.name[0])}</span>`}
-        <div><b>${esc(a.name)}</b><span class="cat">${esc(a.category)}</span></div>
-      </div>
+  const a = APPS[picked];
+  if (!a) { card.hidden = true; return; }
+  const tags = [...kindTags(a.platforms), ...a.platforms];
+  card.innerHTML = `
+    ${iconHTML(a, "ic")}
+    <div class="body">
+      <h3>${esc(a.name)}<small>${esc(a.category)}</small></h3>
       <p>${esc(a.blurb)}</p>
-      <div class="tags">
-        ${platformLabel(a).map(t => `<span class="tag">${t}</span>`).join("")}
-        ${a.platforms.map(p => `<span class="tag">${esc(p)}</span>`).join("")}
-      </div>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>`).join("");
-  empty.hidden = list.length > 0;
+      <div class="tags">${tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+    </div>
+    <a class="open" href="${esc(a.href)}">Open ${esc(a.name)} →</a>`;
 }
 
-function update() { renderFilters(); renderApps() }
-update();
+
+/* On phones (or whenever the card is off-screen), glide down to the details */
+function showCard() {
+  const r = card.getBoundingClientRect();
+  const offScreen = r.bottom > window.innerHeight || r.top < 0;
+  if (!offScreen && !window.matchMedia("(max-width: 820px)").matches) return;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  card.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "end" });
+}
+
+/* Sprinkle stars */
+(function () {
+  const box = document.getElementById("stars");
+  let s = 7;
+  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  let html = "";
+  for (let i = 0; i < 70; i++) {
+    const top = 14 + rnd() * 84, size = rnd() < .2 ? 3 : 2;
+    html += `<i style="left:${(rnd() * 100).toFixed(1)}%;top:${top.toFixed(1)}%;width:${size}px;height:${size}px;animation-delay:${(-rnd() * 3).toFixed(2)}s"></i>`;
+  }
+  box.innerHTML = html;
+})();
+
+layout();
+paint();
+let lastW = sky.clientWidth;
+new ResizeObserver(() => { if (sky.clientWidth !== lastW) { lastW = sky.clientWidth; layout(); } }).observe(sky);
 document.getElementById("y").textContent = new Date().getFullYear();
 </script>
 </body>
